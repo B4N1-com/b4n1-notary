@@ -6,6 +6,8 @@
 
 # b4n1-notary
 
+[English](README.md) · [Español](i18n/README.es.md) · [Deutsch](i18n/README.de.md) · [Français](i18n/README.fr.md) · [Italiano](i18n/README.it.md) · [Português (BR)](i18n/README.pt-BR.md) · [Русский](i18n/README.ru.md) · [العربية](i18n/README.ar.md) · [हिन्दी](i18n/README.hi.md) · [日本語](i18n/README.ja.md) · [한국어](i18n/README.ko.md) · [中文](i18n/README.zh-CN.md)
+
 **Prove what you delivered, and when.**
 
 [![License](https://img.shields.io/badge/license-BUSL--1.1-blue.svg)](LICENSE)
@@ -18,7 +20,9 @@
 [![NuGet downloads](https://img.shields.io/nuget/dt/B4n1.Notary.svg)](https://www.nuget.org/packages/B4n1.Notary)
 [![RubyGems](https://img.shields.io/gem/v/b4n1-notary.svg)](https://rubygems.org/gems/b4n1-notary)
 [![Packagist](https://img.shields.io/packagist/v/b4n1/b4n1-notary.svg)](https://packagist.org/packages/b4n1/b4n1-notary)
-[![Go Reference](https://pkg.go.dev/badge/github.com/b4n1-com/b4n1-notary/sdks/go.svg)](https://pkg.go.dev/github.com/b4n1-com/b4n1-notary/sdks/go)
+[![Go Reference](https://pkg.go.dev/badge/github.com/B4N1-com/b4n1-notary/sdks/go.svg)](https://pkg.go.dev/github.com/B4N1-com/b4n1-notary/sdks/go)
+
+> **📖 Full manual — [b4n1-com.github.io/b4n1-notary](https://b4n1-com.github.io/b4n1-notary/)**
 
 **SDK languages:** Python · JavaScript · Java · C# · Ruby · PHP · Go · [b4n1lang](https://b4n1.com/en/products/lang/) — thin wrappers over one native core, plus b4n1lang, our own compiled language for calling B4N1 capabilities directly.
 
@@ -63,7 +67,7 @@ compiler is needed, and there is nothing else to install.
   OpenTimestamps receipt, with typed exit codes.
 - **Audit history**: `history` lists every proof already sealed.
 
-## Example
+## Quick start
 
 ```text
 $ b4n1-notary stamp --path ./release --identity "team"
@@ -85,3 +89,4 @@ SDKs. It works offline, next to the packages.
 The SDK wrappers are Business Source License 1.1 — see [`LICENSE`](LICENSE).
 Every binary is distributed with its own [`EULA.txt`](EULA.txt). Third-party
 notices: [`THIRD-PARTY-NOTICES.txt`](THIRD-PARTY-NOTICES.txt).
+
