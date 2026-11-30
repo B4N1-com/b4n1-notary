@@ -6,6 +6,7 @@ b4n1-notary <command> [options]
 stamp      --path <dir> [--identity <name>]
 verify     --path <dir> --proof <file>
 verify-ots --path <dir> --proof <file> [--check-calendar] [--header <bin>]
+upgrade    --proof <file>
 history    --path <dir>
 license    [status|check|machine|install] [<key>] [--json]
 ```
