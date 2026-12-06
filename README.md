@@ -49,7 +49,7 @@ depend on trusting the person who produced it.
 |---|---|
 | Python | `pip install b4n1-notary` |
 | JavaScript | `npm install b4n1-notary` |
-| Java | `com.b4n1:b4n1-notary:0.2.1` |
+| Java | `com.b4n1:b4n1-notary:0.2.2` |
 | .NET | `dotnet add package B4n1.Notary` |
 | Ruby | `gem install b4n1-notary` |
 | PHP | `composer require b4n1/b4n1-notary` |
