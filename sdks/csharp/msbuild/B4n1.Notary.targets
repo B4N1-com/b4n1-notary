@@ -1,0 +1,21 @@
+<Project>
+  <!-- The platform engines ship inside the package under `native/`. This file
+       lives in the package's `build/` (and `buildTransitive/`), so
+       $(MSBuildThisFileDirectory) is `<package>/build/` and `../native` is the
+       bundled engine. Copying them into the consumer's output is what makes
+       `ResolveBinary()` (AppContext.BaseDirectory/native) find the engine at
+       all: contentFiles with copyToOutput did not land a single file. -->
+  <ItemGroup Condition="Exists('$(MSBuildThisFileDirectory)../native')">
+    <None Include="$(MSBuildThisFileDirectory)../native/*"
+          Link="native/%(Filename)%(Extension)"
+          CopyToOutputDirectory="PreserveNewest"
+          Visible="false" />
+  </ItemGroup>
+
+  <!-- NuGet does not preserve file modes: the engine arrives readable but not
+       executable, so `Process.Start` fails with permission denied. -->
+  <Target Name="B4n1NotaryMakeEngineExecutable" AfterTargets="Build"
+          Condition="'$(OS)' != 'Windows_NT' And Exists('$(TargetDir)native')">
+    <Exec Command="chmod +x &quot;$(TargetDir)native/&quot;* 2&gt;/dev/null || true" />
+  </Target>
+</Project>

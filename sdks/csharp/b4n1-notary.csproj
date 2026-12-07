@@ -6,9 +6,9 @@
     <AssemblyName>b4n1-notary</AssemblyName>
     <LangVersion>10</LangVersion>
     <PackageId>B4n1.Notary</PackageId>
-    <Version>0.2.1</Version>
+    <Version>0.2.3</Version>
     <Description>Authorship integrity and sealing: stamp, verify and list the proofs of a project.</Description>
-    <PackageLicenseExpression>BUSL-1.1</PackageLicenseExpression>
+    <PackageLicenseFile>LICENSE</PackageLicenseFile>
     <PackageReadmeFile>README.md</PackageReadmeFile>
   </PropertyGroup>
 
@@ -24,6 +24,21 @@
     <None Include="EULA.txt" Pack="true" PackagePath="" />
     <None Include="LICENSE" Pack="true" PackagePath="" />
     <None Include="README.md" Pack="true" PackagePath="" />
+  </ItemGroup>
+
+  <!-- The engine travels INSIDE the package. Without this the nupkg was a
+       wrapper with no binary: `ResolveBinary()` looked in
+       `AppContext.BaseDirectory/native` and found nothing, so every consumer
+       had to install the engine by hand (measured by the install smoke,
+       2026-12-05). The natives are packed next to the package and the
+       `build`/`buildTransitive` targets copy them into the consumer's output;
+       `contentFiles` alone did NOT land them (measured: the nupkg listed them
+       and the consumer's output directory stayed empty), so the copy is
+       explicit. -->
+  <ItemGroup>
+    <None Include="native/**" Pack="true" PackagePath="native/" />
+    <None Include="msbuild/B4n1.Notary.targets" Pack="true" PackagePath="build/" />
+    <None Include="msbuild/B4n1.Notary.targets" Pack="true" PackagePath="buildTransitive/" />
   </ItemGroup>
 
 </Project>

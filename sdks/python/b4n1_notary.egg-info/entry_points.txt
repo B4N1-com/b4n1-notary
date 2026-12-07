@@ -1,0 +1,2 @@
+[console_scripts]
+b4n1-notary = b4n1notary.__main__:main

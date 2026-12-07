@@ -1,0 +1,11 @@
+{
+  "crate": "b4n1-notary",
+  "version": "0.2.2",
+  "platform": "windows-ia32",
+  "triple": "i686-pc-windows-gnu",
+  "sha256": "0732afc3d555d7aff6f4880f357ff4d8734dd2aa1e3ebdc8a89baf30675e2f79",
+  "source_commit": "3c8e873e874186e41a22461f263a40f42440dc93",
+  "build_host": "vmi1309519-x86_64",
+  "built_at": "2026-12-03T12:20:45+01:00",
+  "builder": "sdks/scripts/build-platform.sh"
+}

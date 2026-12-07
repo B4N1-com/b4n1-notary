@@ -14,7 +14,7 @@ const fs = require("fs");
 const os = require("os");
 const path = require("path");
 
-const SDK_VERSION = "0.2.1";
+const SDK_VERSION = "0.2.3";
 
 const PLATFORM_BINARIES = {
   "linux-x64": "b4n1notary-linux-amd64",

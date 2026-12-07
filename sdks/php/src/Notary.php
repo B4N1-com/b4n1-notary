@@ -12,7 +12,7 @@ namespace B4N1\Notary;
  */
 final class Client
 {
-    public const SDK_VERSION = '0.2.1';
+    public const SDK_VERSION = '0.2.3';
 
     private const PLATFORM_BINARIES = [
         'Linux-x86_64' => 'b4n1notary-linux-amd64',

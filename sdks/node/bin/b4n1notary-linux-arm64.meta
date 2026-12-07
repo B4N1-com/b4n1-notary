@@ -1,0 +1,11 @@
+{
+  "crate": "b4n1-notary",
+  "version": "0.2.2",
+  "platform": "linux-arm64",
+  "triple": "aarch64-unknown-linux-musl",
+  "sha256": "05a8ba6ed689acc2eef4d37f973e3252acaa0faab20da60597f7c3ccd7c04de4",
+  "source_commit": "3c8e873e874186e41a22461f263a40f42440dc93",
+  "build_host": "vmi1309519-x86_64",
+  "built_at": "2026-12-03T11:05:44+01:00",
+  "builder": "sdks/scripts/build-platform.sh"
+}

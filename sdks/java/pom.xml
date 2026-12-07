@@ -6,7 +6,7 @@
 
   <groupId>com.b4n1</groupId>
   <artifactId>b4n1-notary</artifactId>
-  <version>0.2.1</version>
+  <version>0.2.3</version>
   <packaging>jar</packaging>
 
   <name>b4n1-notary</name>
@@ -20,13 +20,53 @@
     </license>
   </licenses>
 
+  <developers>
+    <developer>
+      <name>Bani Montoya</name>
+      <email>banimontoya@gmail.com</email>
+      <organization>B4N1</organization>
+    </developer>
+  </developers>
+
+  <scm>
+    <url>https://github.com/B4N1-com/b4n1-notary</url>
+    <connection>scm:git:https://github.com/B4N1-com/b4n1-notary.git</connection>
+    <developerConnection>scm:git:https://github.com/B4N1-com/b4n1-notary.git</developerConnection>
+  </scm>
+
   <properties>
     <maven.compiler.source>11</maven.compiler.source>
     <maven.compiler.target>11</maven.compiler.target>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
   </properties>
 
+  <distributionManagement>
+    <snapshotRepository>
+      <id>central</id>
+      <url>https://central.sonatype.com/repository/maven-snapshots/</url>
+    </snapshotRepository>
+    <repository>
+      <id>central</id>
+      <url>https://central.sonatype.com/repository/maven-releases/</url>
+    </repository>
+  </distributionManagement>
+
   <build>
+    <!-- Sin esto el jar NO lleva el motor: `maven-jar-plugin` incluía
+         `native/**` pero nada copiaba ese directorio a `target/classes`, así
+         que el artefacto publicado era un wrapper sin binario y el cliente
+         acababa ejecutando lo que hubiera en PATH (medido por el install
+         smoke, 2026-12-05). -->
+    <resources>
+      <resource>
+        <directory>${project.basedir}</directory>
+        <includes>
+          <include>native/**</include>
+          <include>EULA.txt</include>
+          <include>LICENSE</include>
+        </includes>
+      </resource>
+    </resources>
     <plugins>
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
@@ -38,6 +78,50 @@
             <include>EULA.txt</include>
             <include>LICENSE</include>
           </includes>
+        </configuration>
+      </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-source-plugin</artifactId>
+        <version>3.2.1</version>
+        <executions>
+          <execution>
+            <id>attach-sources</id>
+            <goals><goal>jar-no-fork</goal></goals>
+          </execution>
+        </executions>
+      </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-javadoc-plugin</artifactId>
+        <version>3.6.0</version>
+        <executions>
+          <execution>
+            <id>attach-javadocs</id>
+            <goals><goal>jar</goal></goals>
+          </execution>
+        </executions>
+      </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-gpg-plugin</artifactId>
+        <version>3.1.0</version>
+        <executions>
+          <execution>
+            <id>sign-artifacts</id>
+            <phase>verify</phase>
+            <goals><goal>sign</goal></goals>
+          </execution>
+        </executions>
+      </plugin>
+      <plugin>
+        <groupId>org.sonatype.central</groupId>
+        <artifactId>central-publishing-maven-plugin</artifactId>
+        <version>0.11.0</version>
+        <extensions>true</extensions>
+        <configuration>
+          <publishingServerId>central</publishingServerId>
+          <autoPublish>true</autoPublish>
         </configuration>
       </plugin>
     </plugins>

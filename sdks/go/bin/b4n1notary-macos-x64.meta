@@ -1,0 +1,11 @@
+{
+  "crate": "b4n1-notary",
+  "version": "0.2.2",
+  "platform": "macos-x64",
+  "triple": "x86_64-apple-darwin",
+  "sha256": "a2923bba4efdd42d47554179c7fc4ca5b4324102776bb80592cdf9cc83545ddd",
+  "source_commit": "3c8e873e874186e41a22461f263a40f42440dc93",
+  "build_host": "vmi1309519-x86_64",
+  "built_at": "2026-12-03T11:28:27+01:00",
+  "builder": "sdks/scripts/build-platform.sh"
+}

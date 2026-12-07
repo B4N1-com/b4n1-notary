@@ -14,7 +14,7 @@ import (
 )
 
 // SDKVersion is the version of this wrapper.
-const SDKVersion = "0.2.1"
+const SDKVersion = "0.2.3"
 
 // Result is the outcome of one notary command.
 type Result struct {
@@ -48,9 +48,17 @@ func BinaryPath() string {
 			name = "b4n1notary-linux-ia32"
 		}
 	}
-	bundled := filepath.Join("bin", name)
-	if _, err := os.Stat(bundled); err == nil {
-		return bundled
+	// The bundle lives NEXT TO THIS PACKAGE, never next to the caller's working
+	// directory: a consumer builds its own binary elsewhere, so a relative
+	// "bin/..." was only found by the SDK's own tests (which cd into sdks/go)
+	// and silently fell through to PATH for every real user. Measured by the
+	// install smoke (2026-12-05): the module built fine and the first call
+	// answered "executable file not found".
+	if _, file, _, ok := runtime.Caller(0); ok {
+		bundled := filepath.Join(filepath.Dir(file), "bin", name)
+		if _, err := os.Stat(bundled); err == nil {
+			return bundled
+		}
 	}
 	if p, err := exec.LookPath("b4n1-notary"); err == nil {
 		return p

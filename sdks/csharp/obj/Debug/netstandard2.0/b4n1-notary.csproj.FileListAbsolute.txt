@@ -1,0 +1,11 @@
+/home/b4n1/B4N1-Frameworks/private-repos/b4n1-notary/sdks/csharp/bin/Debug/netstandard2.0/b4n1-notary.deps.json
+/home/b4n1/B4N1-Frameworks/private-repos/b4n1-notary/sdks/csharp/bin/Debug/netstandard2.0/b4n1-notary.dll
+/home/b4n1/B4N1-Frameworks/private-repos/b4n1-notary/sdks/csharp/bin/Debug/netstandard2.0/b4n1-notary.pdb
+/home/b4n1/B4N1-Frameworks/private-repos/b4n1-notary/sdks/csharp/obj/Debug/netstandard2.0/b4n1-notary.csproj.AssemblyReference.cache
+/home/b4n1/B4N1-Frameworks/private-repos/b4n1-notary/sdks/csharp/obj/Debug/netstandard2.0/b4n1-notary.GeneratedMSBuildEditorConfig.editorconfig
+/home/b4n1/B4N1-Frameworks/private-repos/b4n1-notary/sdks/csharp/obj/Debug/netstandard2.0/b4n1-notary.AssemblyInfoInputs.cache
+/home/b4n1/B4N1-Frameworks/private-repos/b4n1-notary/sdks/csharp/obj/Debug/netstandard2.0/b4n1-notary.AssemblyInfo.cs
+/home/b4n1/B4N1-Frameworks/private-repos/b4n1-notary/sdks/csharp/obj/Debug/netstandard2.0/b4n1-notary.csproj.CoreCompileInputs.cache
+/home/b4n1/B4N1-Frameworks/private-repos/b4n1-notary/sdks/csharp/obj/Debug/netstandard2.0/b4n1-notary.sourcelink.json
+/home/b4n1/B4N1-Frameworks/private-repos/b4n1-notary/sdks/csharp/obj/Debug/netstandard2.0/b4n1-notary.dll
+/home/b4n1/B4N1-Frameworks/private-repos/b4n1-notary/sdks/csharp/obj/Debug/netstandard2.0/b4n1-notary.pdb

@@ -2,8 +2,12 @@ package com.b4n1.notary;
 
 import java.io.ByteArrayOutputStream;
 import java.io.File;
+import java.io.IOException;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
@@ -16,7 +20,7 @@ import java.util.Locale;
  */
 public final class NotaryClient {
 
-    public static final String SDK_VERSION = "0.2.1";
+    public static final String SDK_VERSION = "0.2.3";
 
     /** Outcome of one notary command. */
     public static final class Result {
@@ -66,8 +70,8 @@ public final class NotaryClient {
             name = "b4n1notary-windows-amd64.exe";
         }
         if (name != null) {
-            File bundled = new File("native", name);
-            if (bundled.canExecute()) {
+            File bundled = extractBundled(name);
+            if (bundled != null) {
                 return bundled.getAbsolutePath();
             }
         }
@@ -81,6 +85,34 @@ public final class NotaryClient {
             }
         }
         return null;
+    }
+
+    /**
+     * Materialise the bundled engine from the classpath.
+     *
+     * <p>The jar cannot execute a file that lives inside itself, and resolving
+     * {@code native/} relative to the caller's working directory silently ran
+     * whatever {@code b4n1-notary} happened to be on PATH instead of the
+     * bundled engine (measured by the install smoke: a consumer in its own
+     * directory executed an unrelated binary). The engine travels INSIDE the
+     * artifact, so it is extracted once to a temp dir with the execute bit.
+     */
+    private static File extractBundled(String name) {
+        try (InputStream in = NotaryClient.class.getResourceAsStream("/native/" + name)) {
+            if (in == null) {
+                return null;
+            }
+            Path dir = Files.createTempDirectory("b4n1-notary-");
+            Path out = dir.resolve(name);
+            Files.copy(in, out, StandardCopyOption.REPLACE_EXISTING);
+            File file = out.toFile();
+            file.setExecutable(true, true);
+            file.deleteOnExit();
+            dir.toFile().deleteOnExit();
+            return file;
+        } catch (IOException | RuntimeException e) {
+            return null;
+        }
     }
 
     private Result run(List<String> args) {

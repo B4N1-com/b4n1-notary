@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "b4n1-notary"
-version = "0.2.1"
+version = "0.2.3"
 description = "Authorship integrity and sealing: stamp, verify and list the proofs of a project. Bundles the engine, no compiler needed."
 requires-python = ">=3.8"
 readme = "README.md"

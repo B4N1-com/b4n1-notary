@@ -2,7 +2,7 @@
 
 Gem::Specification.new do |spec|
   spec.name = "b4n1-notary"
-  spec.version = "0.2.1"
+  spec.version = "0.2.3"
   spec.authors = ["Bani Montoya"]
   spec.email = ["banimontoya@gmail.com"]
 
