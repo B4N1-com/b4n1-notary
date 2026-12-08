@@ -1,0 +1,10 @@
+# Build outputs never belong to the mirror (§10m): the mirror carries wrappers,
+# the per-platform binaries under sdks/*/bin/, i18n, LICENSE, EULA and VERSIONS.
+# The per-platform binaries ARE the package, so they stay tracked on purpose.
+**/obj/
+sdks/csharp/bin/
+sdks/python/build/
+sdks/python/dist/
+sdks/python/wheelhouse/
+*.nupkg
+*.whl
