@@ -3,7 +3,7 @@
 Authorship integrity and sealing: one Merkle root over a project, a portable
 proof file, optional Bitcoin-anchored receipts.
 
-The package bundles precompiled engines per platform — no compiler needed.
+The engine is downloaded once, verified by SHA-256 and cached — no compiler needed.
 
 ```bash
 npm install b4n1-notary
@@ -26,7 +26,9 @@ console.log(client.history("/path/to/project").stdout);
 | `history(path)` | `history` |
 | `license(action, key, json)` | `license` |
 
-Resolution order: `B4N1NOTARY_BIN_PATH`, bundled `bin/`, then `PATH`.
+Resolution order: `B4N1_NOTARY_BIN` (or `B4N1NOTARY_BIN_PATH`), then the engine
+asset of the GitHub release for this version, verified against its `SHA256SUMS`
+and cached under `XDG_CACHE_HOME/b4n1/b4n1-notary/<version>/<platform>/`.
 
 ## Test
 
@@ -37,4 +39,4 @@ node test/index.test.js
 ## License
 
 Business Source License 1.1 (BUSL-1.1). See `LICENSE`. Binaries ship with
-`EULA.txt`.
+`EULA.txt`; third-party notices are in `THIRD-PARTY-NOTICES.txt`.

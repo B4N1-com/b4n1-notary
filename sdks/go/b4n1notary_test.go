@@ -7,6 +7,19 @@ import (
 	"testing"
 )
 
+// engineGuard skips when no engine can be resolved: the package no longer ships
+// binaries, so the engine comes from B4N1_NOTARY_BIN or from the release asset (verified by
+// SHA-256 and cached). A skip here is loud, never a silent pass.
+func engineGuard(t *testing.T) {
+	t.Helper()
+	if os.Getenv("B4N1_NOTARY_BIN") != "" {
+		return
+	}
+	if _, err := resolveEngine(); err != nil {
+		t.Skipf("no engine available (set B4N1_NOTARY_BIN): %v", err)
+	}
+}
+
 func project(t *testing.T) string {
 	t.Helper()
 	dir := t.TempDir()
@@ -26,6 +39,7 @@ func proofOf(t *testing.T, dir string) string {
 }
 
 func TestStampSealsProject(t *testing.T) {
+	engineGuard(t)
 	dir := project(t)
 	res := NewClient().Stamp(dir, "sdk-test")
 	if !res.OK() {
@@ -35,6 +49,7 @@ func TestStampSealsProject(t *testing.T) {
 }
 
 func TestVerifyAcceptsFreshProof(t *testing.T) {
+	engineGuard(t)
 	dir := project(t)
 	c := NewClient()
 	if res := c.Stamp(dir, ""); !res.OK() {
@@ -46,6 +61,7 @@ func TestVerifyAcceptsFreshProof(t *testing.T) {
 }
 
 func TestVerifyDetectsModifiedContent(t *testing.T) {
+	engineGuard(t)
 	dir := project(t)
 	c := NewClient()
 	if res := c.Stamp(dir, ""); !res.OK() {
@@ -62,6 +78,7 @@ func TestVerifyDetectsModifiedContent(t *testing.T) {
 }
 
 func TestHistoryListsTheProof(t *testing.T) {
+	engineGuard(t)
 	dir := project(t)
 	c := NewClient()
 	if res := c.Stamp(dir, ""); !res.OK() {
@@ -74,6 +91,7 @@ func TestHistoryListsTheProof(t *testing.T) {
 }
 
 func TestLicenseStatusIsReadable(t *testing.T) {
+	engineGuard(t)
 	res := NewClient().License("status", "", true)
 	if !res.OK() || !strings.Contains(res.Stdout, "community") {
 		t.Fatalf("licence status unexpected: %s", res.Stderr)

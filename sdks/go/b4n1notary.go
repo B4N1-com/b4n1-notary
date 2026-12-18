@@ -1,16 +1,14 @@
 // Package b4n1notary is the Go SDK for b4n1-notary: authorship integrity and
-// sealing. It is a thin client of the b4n1-notary binary (bundled under bin/),
-// so one fix in the engine reaches every language.
+// sealing. It is a thin client of the b4n1-notary binary; the engine is fetched
+// from the versioned GitHub release, verified by SHA-256 and cached, so one
+// fix in the engine reaches every language.
 //
-// Override the binary with B4N1NOTARY_BIN_PATH.
+// Override the binary with B4N1_NOTARY_BIN (legacy B4N1NOTARY_BIN_PATH).
 package b4n1notary
 
 import (
 	"bytes"
-	"os"
 	"os/exec"
-	"path/filepath"
-	"runtime"
 )
 
 // SDKVersion is the version of this wrapper.
@@ -26,52 +24,28 @@ type Result struct {
 // OK reports whether the command exited zero.
 func (r Result) OK() bool { return r.ExitCode == 0 }
 
-// BinaryPath resolves the engine: explicit override, bundled binary, PATH.
+// BinaryPath resolves the engine: explicit override or the verified release asset.
+// BinaryPath is a best-effort view of the engine path; the execution path
+// (run) resolves with its error so a missing or unverified engine is reported
+// with its typed code instead of a generic exec failure.
 func BinaryPath() string {
-	if p := os.Getenv("B4N1NOTARY_BIN_PATH"); p != "" {
-		return p
+	p, err := resolveEngine()
+	if err != nil {
+		return ""
 	}
-	name := "b4n1notary-linux-amd64"
-	switch runtime.GOOS {
-	case "darwin":
-		if runtime.GOARCH == "arm64" {
-			name = "b4n1notary-macos-arm64"
-		} else {
-			name = "b4n1notary-macos-x64"
-		}
-	case "windows":
-		name = "b4n1notary-windows-amd64.exe"
-	case "linux":
-		if runtime.GOARCH == "arm64" {
-			name = "b4n1notary-linux-arm64"
-		} else if runtime.GOARCH == "386" {
-			name = "b4n1notary-linux-ia32"
-		}
-	}
-	// The bundle lives NEXT TO THIS PACKAGE, never next to the caller's working
-	// directory: a consumer builds its own binary elsewhere, so a relative
-	// "bin/..." was only found by the SDK's own tests (which cd into sdks/go)
-	// and silently fell through to PATH for every real user. Measured by the
-	// install smoke (2026-12-05): the module built fine and the first call
-	// answered "executable file not found".
-	if _, file, _, ok := runtime.Caller(0); ok {
-		bundled := filepath.Join(filepath.Dir(file), "bin", name)
-		if _, err := os.Stat(bundled); err == nil {
-			return bundled
-		}
-	}
-	if p, err := exec.LookPath("b4n1-notary"); err == nil {
-		return p
-	}
-	return "b4n1-notary"
+	return p
 }
 
 func run(args ...string) Result {
-	cmd := exec.Command(BinaryPath(), args...)
+	bin, err := resolveEngine()
+	if err != nil {
+		return Result{ExitCode: -1, Stderr: err.Error()}
+	}
+	cmd := exec.Command(bin, args...)
 	var stdout, stderr bytes.Buffer
 	cmd.Stdout = &stdout
 	cmd.Stderr = &stderr
-	err := cmd.Run()
+	err = cmd.Run()
 	if exitErr, ok := err.(*exec.ExitError); ok {
 		return Result{ExitCode: exitErr.ExitCode(), Stdout: stdout.String(), Stderr: stderr.String()}
 	} else if err != nil {

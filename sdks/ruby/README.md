@@ -24,7 +24,10 @@ puts client.history("/path/to/project").stdout
 | `history(path)` | `history` |
 | `license(action, key:, json:)` | `license` |
 
-Resolution order: `B4N1NOTARY_BIN_PATH`, bundled `bin/`, then `PATH`.
+Resolution order: `B4N1_NOTARY_BIN` (or legacy `B4N1NOTARY_BIN_PATH`), then
+the `b4n1notary-<platform>` asset of the `v<version>` release, verified against
+its `SHA256SUMS` and cached under
+`<cache>/b4n1/b4n1-notary/<version>/<platform>/`.
 
 ## Test
 
@@ -35,4 +38,4 @@ ruby test/test_sdk.rb
 ## License
 
 Business Source License 1.1 (BUSL-1.1). See `LICENSE`. Binaries ship with
-`EULA.txt`.
+`EULA.txt`; third-party notices are in `THIRD-PARTY-NOTICES.txt`.

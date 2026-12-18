@@ -1,22 +1,24 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "b4n1-notary"
 version = "0.2.3"
-description = "Authorship integrity and sealing: stamp, verify and list the proofs of a project. Bundles the engine, no compiler needed."
+description = "Authorship integrity and sealing: stamp, verify and list the proofs of a project. The engine is fetched from the versioned release, verified by SHA-256 and cached; no compiler needed."
 requires-python = ">=3.8"
 readme = "README.md"
-license = { file = "LICENSE" }
+license = "BUSL-1.1"
+license-files = ["LICENSE", "EULA.txt", "THIRD-PARTY-NOTICES.txt"]
+keywords = ["notary", "integrity", "merkle", "opentimestamps", "provenance"]
 dependencies = []
+
+[project.urls]
+Homepage = "https://b4n1.com"
+Repository = "https://github.com/B4N1-com/b4n1-notary"
 
 [project.scripts]
 b4n1-notary = "b4n1notary.__main__:main"
 
 [tool.setuptools]
 packages = ["b4n1notary"]
-license-files = ["LICENSE", "EULA.txt"]
-
-[tool.setuptools.package-data]
-b4n1notary = ["bin/*", "LICENSE", "EULA.txt"]

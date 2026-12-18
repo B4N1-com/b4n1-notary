@@ -1,12 +1,31 @@
 {
   "name": "b4n1/b4n1-notary",
   "description": "Authorship integrity and sealing — Merkle root, portable proof, optional Bitcoin-anchored receipts",
+  "type": "library",
+  "homepage": "https://github.com/B4N1-com/b4n1-notary",
   "version": "0.2.3",
   "license": "BUSL-1.1",
+  "authors": [
+    {
+      "name": "Bani Montoya",
+      "email": "banimontoya@gmail.com"
+    }
+  ],
   "autoload": {
-    "classmap": ["src/"]
+    "classmap": [
+      "src/"
+    ]
   },
   "require": {
     "php": ">=7.4"
+  },
+  "archive": {
+    "include": [
+      "src/",
+      "README.md",
+      "LICENSE",
+      "EULA.txt",
+      "THIRD-PARTY-NOTICES.txt"
+    ]
   }
 }

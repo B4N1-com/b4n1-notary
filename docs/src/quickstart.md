@@ -1,7 +1,9 @@
 # Quick start
 
 `b4n1-notary` seals a project: it hashes every file into one Merkle root and
-writes a proof that can be checked later.
+writes a proof that can be checked later. SDK packages fetch the engine from
+the immutable versioned GitHub release (`v<version>` + `SHA256SUMS`) and cache
+it after SHA-256 verification; no binary is embedded in the wrappers.
 
 ```bash
 b4n1-notary stamp --path . --identity "team"

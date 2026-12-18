@@ -1,10 +1,7 @@
 <Project>
-  <!-- The platform engines ship inside the package under `native/`. This file
-       lives in the package's `build/` (and `buildTransitive/`), so
-       $(MSBuildThisFileDirectory) is `<package>/build/` and `../native` is the
-       bundled engine. Copying them into the consumer's output is what makes
-       `ResolveBinary()` (AppContext.BaseDirectory/native) find the engine at
-       all: contentFiles with copyToOutput did not land a single file. -->
+  <!-- Legacy consumer helper: current packages do not bundle an engine under
+       `native/`; the SDK resolves the versioned release asset instead. The
+       condition keeps older packages that still carried natives working. -->
   <ItemGroup Condition="Exists('$(MSBuildThisFileDirectory)../native')">
     <None Include="$(MSBuildThisFileDirectory)../native/*"
           Link="native/%(Filename)%(Extension)"

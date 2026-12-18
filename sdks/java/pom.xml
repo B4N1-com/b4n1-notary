@@ -17,6 +17,7 @@
     <license>
       <name>Business Source License 1.1</name>
       <url>https://github.com/B4N1-com/b4n1-notary/blob/master/LICENSE</url>
+      <distribution>repo</distribution>
     </license>
   </licenses>
 
@@ -52,18 +53,16 @@
   </distributionManagement>
 
   <build>
-    <!-- Sin esto el jar NO lleva el motor: `maven-jar-plugin` incluía
-         `native/**` pero nada copiaba ese directorio a `target/classes`, así
-         que el artefacto publicado era un wrapper sin binario y el cliente
-         acababa ejecutando lo que hubiera en PATH (medido por el install
-         smoke, 2026-12-05). -->
+    <!-- El jar NO lleva el motor (AGENTS.md §10m): el paquete es el SDK y el
+         motor viaja como asset del release, verificado por SHA-256 y cacheado
+         por Resolver. Solo viajan los textos legales. -->
     <resources>
       <resource>
         <directory>${project.basedir}</directory>
         <includes>
-          <include>native/**</include>
           <include>EULA.txt</include>
           <include>LICENSE</include>
+          <include>THIRD-PARTY-NOTICES.txt</include>
         </includes>
       </resource>
     </resources>
@@ -74,9 +73,9 @@
         <configuration>
           <includes>
             <include>com/b4n1/notary/**</include>
-            <include>native/**</include>
             <include>EULA.txt</include>
             <include>LICENSE</include>
+            <include>THIRD-PARTY-NOTICES.txt</include>
           </includes>
         </configuration>
       </plugin>

@@ -23,8 +23,10 @@ Console.WriteLine($"{sealed.Ok} {sealed.Stdout}");
 | `History(path)` | `history` |
 | `License(action, key, json)` | `license` |
 
-Resolution order: `B4N1NOTARY_BIN_PATH`, `native/` next to the assembly, then
-`PATH`.
+Resolution order: `B4N1_NOTARY_BIN` (or legacy `B4N1NOTARY_BIN_PATH`), then
+the `b4n1notary-<platform>` asset of the `v<version>` release, verified against
+its `SHA256SUMS` and cached under
+`<cache>/b4n1/b4n1-notary/<version>/<platform>/`.
 
 ## Test
 
@@ -35,4 +37,4 @@ dotnet run --project tests
 ## License
 
 Business Source License 1.1 (BUSL-1.1). See `LICENSE`. Binaries ship with
-`EULA.txt`.
+`EULA.txt`; third-party notices are in `THIRD-PARTY-NOTICES.txt`.

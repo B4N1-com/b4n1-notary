@@ -1,17 +1,20 @@
 {
   "name": "b4n1-notary",
   "version": "0.2.3",
-  "description": "Authorship integrity and sealing: stamp, verify and list the proofs of a project. Ships precompiled binaries, no compiler needed.",
+  "description": "Authorship integrity and sealing: stamp, verify and list the proofs of a project. The engine is fetched from the versioned release, verified by SHA-256 and cached; no compiler needed.",
   "license": "BUSL-1.1",
+  "author": "Bani Montoya",
+  "homepage": "https://github.com/B4N1-com/b4n1-notary",
   "main": "index.js",
   "types": "index.d.ts",
   "files": [
     "index.js",
     "index.d.ts",
-    "bin/",
+    "lib/",
     "README.md",
     "LICENSE",
-    "EULA.txt"
+    "EULA.txt",
+    "THIRD-PARTY-NOTICES.txt"
   ],
   "engines": {
     "node": ">=16"

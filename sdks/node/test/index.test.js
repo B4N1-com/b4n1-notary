@@ -1,7 +1,7 @@
 "use strict";
 /**
  * Offline suite for the b4n1-notary Node SDK.
- * Runs against the real binary (bundled or B4N1NOTARY_BIN_PATH).
+ * Runs against the real binary (verified release asset cache or B4N1_NOTARY_BIN).
  */
 
 const assert = require("assert");

@@ -8,8 +8,9 @@ namespace B4n1.Notary
 {
     /// <summary>
     /// b4n1-notary SDK — authorship integrity and sealing.
-    /// Thin wrapper around the b4n1-notary binary (bundled per platform).
-    /// Override the engine with B4N1NOTARY_BIN_PATH.
+    /// Thin wrapper around the b4n1-notary binary. The engine is fetched from
+    /// the versioned GitHub release, verified by SHA-256 and cached.
+    /// Override it with B4N1_NOTARY_BIN (legacy alias B4N1NOTARY_BIN_PATH).
     /// </summary>
     public sealed class NotaryClient
     {
@@ -38,28 +39,17 @@ namespace B4n1.Notary
         {
             if (string.IsNullOrEmpty(binaryPath))
                 throw new InvalidOperationException(
-                    "b4n1-notary binary not found. Set B4N1NOTARY_BIN_PATH or install the binary.");
+                    "b4n1-notary binary not found. Set B4N1_NOTARY_BIN or allow the release resolver to fetch the engine.");
             _binary = binaryPath;
         }
 
+        /// <summary>
+        /// Ruta del motor: sale de B4N1_&lt;CRATE&gt;_BIN (o su alias de ruta) o del
+        /// asset del release, verificado y cacheado. Sin bin/ empotrado ni PATH.
+        /// </summary>
         public static string ResolveBinary()
         {
-            var exact = Environment.GetEnvironmentVariable("B4N1NOTARY_BIN_PATH");
-            if (!string.IsNullOrEmpty(exact) && File.Exists(exact))
-                return exact;
-
-            string name = null;
-            if (IsWindows())
-                name = "b4n1notary-windows-amd64.exe";
-            else if (IsMac())
-                name = Environment.Is64BitProcess && IsArm() ? "b4n1notary-macos-arm64" : "b4n1notary-macos-x64";
-            else
-                name = IsArm() ? "b4n1notary-linux-arm64" : "b4n1notary-linux-amd64";
-
-            var bundled = Path.Combine(AppContext.BaseDirectory, "native", name);
-            if (File.Exists(bundled))
-                return bundled;
-            return null;
+            return Resolver.Resolve();
         }
 
         private static bool IsWindows() => Environment.OSVersion.Platform == PlatformID.Win32NT;

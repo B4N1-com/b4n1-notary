@@ -1,18 +1,18 @@
 B4N1-NOTARY — END USER LICENSE AGREEMENT (BINARIES)
 ==================================================
 
-Version: 1.0 | Effective: 2026-11-23 | Applies to: b4n1-notary 0.2.0+
+Version: 1.0 | Effective: 2026-11-23 | Applies to: b4n1-notary 0.2.3+
 
 This End User License Agreement ("EULA") governs your use of the B4N1
-BINARY ARTIFACTS of b4n1-notary — the bundled per-platform `b4n1notary`
-executables (`b4n1notary-linux-amd64`, `b4n1notary-linux-arm64`,
+BINARY ARTIFACTS of b4n1-notary — the per-platform `b4n1notary`
+executables published as immutable assets of each versioned GitHub
+release (`b4n1notary-linux-amd64`, `b4n1notary-linux-arm64`,
 `b4n1notary-linux-ia32`, `b4n1notary-macos-x64`,
 `b4n1notary-macos-arm64`, `b4n1notary-windows-amd64.exe`,
-`b4n1notary-windows-ia32.exe` and the remaining platform builds
-shipped under each SDK's `bin/` directory), the packaged
-per-language bindings (`*.whl`, npm tarball, `*.jar`, `*.nupkg`,
-gem, composer package, Go module), and the `b4n1notary` standalone
-executable.
+`b4n1notary-windows-ia32.exe` and their `SHA256SUMS` sidecar), the
+packaged per-language bindings (`*.whl`, npm tarball, `*.jar`,
+`*.nupkg`, gem, composer package, Go module), and the standalone
+`b4n1notary` executable.
 
 The SDK wrapper source files (the thin per-language bindings) are licensed
 separately under the Business Source License 1.1 — see the `LICENSE` file

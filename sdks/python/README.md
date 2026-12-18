@@ -3,7 +3,8 @@
 Authorship integrity and sealing: seal a project into one Merkle root, then
 verify it later with a portable proof file.
 
-The wheel bundles the engine for every supported platform — nothing to compile.
+The engine is fetched from the versioned GitHub release, verified by SHA-256
+and cached on first use — nothing to compile.
 
 ```bash
 pip install b4n1-notary
@@ -27,8 +28,10 @@ print(client.verify("/path/to/project", "/path/to/project/.b4n1/proofs/<id>.b4n1
 | `history(path)` | `history` |
 | `license(action=None, key=None, json=False)` | `license` |
 
-Resolution order: `B4N1NOTARY_BIN_PATH`, the bundled binary, then
-`b4n1-notary` on `PATH`.
+Resolution order: `B4N1_NOTARY_BIN` (or legacy `B4N1NOTARY_BIN_PATH`), then
+the `b4n1notary-<platform>` asset of the `v<version>` release, verified against
+its `SHA256SUMS` and cached under
+`<cache>/b4n1/b4n1-notary/<version>/<platform>/`.
 
 CLI: `python -m b4n1notary stamp --path .`
 
@@ -43,4 +46,4 @@ Offline; five checks against the real binary.
 ## License
 
 Business Source License 1.1 (BUSL-1.1). See `LICENSE`. Binaries ship with
-`EULA.txt`.
+`EULA.txt`; third-party notices are in `THIRD-PARTY-NOTICES.txt`.

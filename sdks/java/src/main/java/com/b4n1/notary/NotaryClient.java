@@ -15,8 +15,10 @@ import java.util.Locale;
 /**
  * b4n1-notary SDK — authorship integrity and sealing.
  *
- * <p>Thin Java wrapper around the b4n1-notary binary (bundled per platform).
- * Override the engine with {@code B4N1NOTARY_BIN_PATH}.
+ * <p>Thin Java wrapper around the b4n1-notary binary. The engine is fetched
+ * from the versioned GitHub release, verified by SHA-256 and cached.
+ * Override it with {@code B4N1_NOTARY_BIN} (legacy alias
+ * {@code B4N1NOTARY_BIN_PATH}).
  */
 public final class NotaryClient {
 
@@ -48,54 +50,23 @@ public final class NotaryClient {
     public NotaryClient(String binaryPath) {
         if (binaryPath == null) {
             throw new IllegalStateException(
-                    "b4n1-notary binary not found. Set B4N1NOTARY_BIN_PATH or install the binary.");
+                    "b4n1-notary binary not found. Set B4N1_NOTARY_BIN or allow the release resolver to fetch the engine.");
         }
         this.binary = binaryPath;
     }
 
-    /** Resolves the engine: explicit override, bundled binary, then PATH. */
+    /**
+     * Ruta del motor: resolveBinary sale de B4N1_&lt;CRATE&gt;_BIN (o su alias de
+     * ruta) o del asset del release, verificado y cacheado. Sin bin/
+     * empotrado ni adivinar por PATH.
+     */
     public static String resolveBinary() {
-        String exact = System.getenv("B4N1NOTARY_BIN_PATH");
-        if (exact != null && new File(exact).canExecute()) {
-            return exact;
-        }
-        String os = System.getProperty("os.name").toLowerCase(Locale.ROOT);
-        String arch = System.getProperty("os.arch").toLowerCase(Locale.ROOT);
-        String name = null;
-        if (os.contains("linux")) {
-            name = arch.contains("aarch64") ? "b4n1notary-linux-arm64" : "b4n1notary-linux-amd64";
-        } else if (os.contains("mac")) {
-            name = arch.contains("aarch64") ? "b4n1notary-macos-arm64" : "b4n1notary-macos-x64";
-        } else if (os.contains("win")) {
-            name = "b4n1notary-windows-amd64.exe";
-        }
-        if (name != null) {
-            File bundled = extractBundled(name);
-            if (bundled != null) {
-                return bundled.getAbsolutePath();
-            }
-        }
-        for (String dir : System.getenv().getOrDefault("PATH", "").split(File.pathSeparator)) {
-            if (dir.isEmpty()) {
-                continue;
-            }
-            File candidate = new File(dir, "b4n1-notary");
-            if (candidate.canExecute()) {
-                return candidate.getAbsolutePath();
-            }
-        }
-        return null;
+        return Resolver.resolve();
     }
 
     /**
-     * Materialise the bundled engine from the classpath.
-     *
-     * <p>The jar cannot execute a file that lives inside itself, and resolving
-     * {@code native/} relative to the caller's working directory silently ran
-     * whatever {@code b4n1-notary} happened to be on PATH instead of the
-     * bundled engine (measured by the install smoke: a consumer in its own
-     * directory executed an unrelated binary). The engine travels INSIDE the
-     * artifact, so it is extracted once to a temp dir with the execute bit.
+     * Legacy helper for older jars that embedded the engine under
+     * {@code /native/}; current artifacts resolve the release asset instead.
      */
     private static File extractBundled(String name) {
         try (InputStream in = NotaryClient.class.getResourceAsStream("/native/" + name)) {

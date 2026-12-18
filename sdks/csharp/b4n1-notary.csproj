@@ -7,9 +7,11 @@
     <LangVersion>10</LangVersion>
     <PackageId>B4n1.Notary</PackageId>
     <Version>0.2.3</Version>
-    <Description>Authorship integrity and sealing: stamp, verify and list the proofs of a project.</Description>
+    <Description>Authorship integrity and sealing: stamp, verify and list the proofs of a project. The engine is fetched from the versioned release, verified by SHA-256 and cached; no compiler needed.</Description>
     <PackageLicenseFile>LICENSE</PackageLicenseFile>
     <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageProjectUrl>https://github.com/B4N1-com/b4n1-notary</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/B4N1-com/b4n1-notary</RepositoryUrl>
   </PropertyGroup>
 
   <ItemGroup>
@@ -23,20 +25,15 @@
   <ItemGroup>
     <None Include="EULA.txt" Pack="true" PackagePath="" />
     <None Include="LICENSE" Pack="true" PackagePath="" />
+    <None Include="THIRD-PARTY-NOTICES.txt" Pack="true" PackagePath="" />
     <None Include="README.md" Pack="true" PackagePath="" />
   </ItemGroup>
 
-  <!-- The engine travels INSIDE the package. Without this the nupkg was a
-       wrapper with no binary: `ResolveBinary()` looked in
-       `AppContext.BaseDirectory/native` and found nothing, so every consumer
-       had to install the engine by hand (measured by the install smoke,
-       2026-12-05). The natives are packed next to the package and the
-       `build`/`buildTransitive` targets copy them into the consumer's output;
-       `contentFiles` alone did NOT land them (measured: the nupkg listed them
-       and the consumer's output directory stayed empty), so the copy is
-       explicit. -->
+  <!-- No engine/natives are bundled in the package: the SDK resolves the
+       per-platform b4n1notary asset from the versioned GitHub release
+       (v<Version> + SHA256SUMS), verifies its SHA-256 and caches it. The
+       legacy MSBuild targets remain harmless when no native/ directory exists. -->
   <ItemGroup>
-    <None Include="native/**" Pack="true" PackagePath="native/" />
     <None Include="msbuild/B4n1.Notary.targets" Pack="true" PackagePath="build/" />
     <None Include="msbuild/B4n1.Notary.targets" Pack="true" PackagePath="buildTransitive/" />
   </ItemGroup>

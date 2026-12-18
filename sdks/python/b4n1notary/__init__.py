@@ -1,7 +1,8 @@
 """b4n1-notary SDK — authorship integrity and sealing.
 
-Thin Python wrapper around the b4n1-notary binary. The wheel bundles the engine
-for the supported platforms and resolves the matching one at import time.
+Thin Python wrapper around the b4n1-notary binary. The wheel ships no engine:
+the matching per-platform asset is fetched from the versioned GitHub release,
+verified by SHA-256 and cached on first use.
 
 Quick start:
 
@@ -56,8 +57,8 @@ class NotaryClient:
         self._binary = binary_path or get_b4n1notary_binary()
         if not self._binary:
             raise RuntimeError(
-                "b4n1-notary binary not found. Set B4N1NOTARY_BIN_PATH or "
-                "install the binary."
+                "b4n1-notary binary not found. Set B4N1_NOTARY_BIN or "
+                "allow the release resolver to fetch the engine."
             )
 
     def _call(self, *args, timeout=120) -> NotaryResult:

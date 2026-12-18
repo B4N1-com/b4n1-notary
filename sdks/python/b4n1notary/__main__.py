@@ -9,8 +9,8 @@ def main():
     binary = get_b4n1notary_binary()
     if not binary:
         print(
-            "b4n1-notary binary not found. Set B4N1NOTARY_BIN_PATH or install "
-            "the binary.",
+            "b4n1-notary binary not found. Set B4N1_NOTARY_BIN or allow the "
+            "release resolver to fetch the engine.",
             file=sys.stderr,
         )
         sys.exit(1)

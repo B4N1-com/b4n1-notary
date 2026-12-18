@@ -2,11 +2,11 @@
 /**
  * b4n1-notary SDK — authorship integrity and sealing.
  *
- * Thin Node wrapper around the b4n1-notary binary. The package bundles the
- * engine for every supported platform and resolves the matching one at call
- * time (one binary, N wrappers).
+ * Thin Node wrapper around the b4n1-notary binary. The package ships no
+ * engine: the matching per-platform asset is fetched from the versioned
+ * GitHub release, verified by SHA-256 and cached (one binary, N wrappers).
  *
- * Override: B4N1NOTARY_BIN_PATH=/path/to/b4n1-notary
+ * Override: B4N1_NOTARY_BIN=/path/to/b4n1-notary (legacy B4N1NOTARY_BIN_PATH)
  */
 
 const { spawnSync } = require("child_process");
@@ -40,21 +40,22 @@ function isExecutable(file) {
 }
 
 function getNotaryBinary() {
-  const exact = process.env.B4N1NOTARY_BIN_PATH;
-  if (exact && fs.existsSync(exact) && isExecutable(exact)) return exact;
-
-  const name = platformBinaryName();
-  if (name) {
-    const bundled = path.join(__dirname, "bin", name);
-    if (fs.existsSync(bundled) && isExecutable(bundled)) return bundled;
+  // Sin motor empotrado: se resuelve del release del crate y se cachea (el
+  // paquete es el SDK, no el binario). El resolver aplica el contrato completo:
+  // B4N1_NOTARY_BIN (o el alias legacy) gana siempre; sin bin/ ni PATH.
+  const __resolver = path.join(__dirname, "lib", "resolver.js");
+  {
+    const { execFileSync } = require("node:child_process");
+    const script =
+      `require(${JSON.stringify(__resolver)}).resolve()` +
+      `.then((p) => process.stdout.write(p))` +
+      `.catch((e) => { process.stderr.write(String(e.message || e)); process.exit(1); });`;
+    try {
+      return execFileSync(process.execPath, ["-e", script], { encoding: "utf8" }).trim();
+    } catch (e) {
+      throw new Error(String((e.stderr || e.message || e)).trim());
+    }
   }
-
-  const onPath = (process.env.PATH || "")
-    .split(path.delimiter)
-    .filter(Boolean)
-    .map((dir) => path.join(dir, process.platform === "win32" ? "b4n1-notary.exe" : "b4n1-notary"))
-    .find((candidate) => fs.existsSync(candidate) && isExecutable(candidate));
-  return onPath || null;
 }
 
 class NotaryClient {
@@ -62,7 +63,7 @@ class NotaryClient {
     this.binary = binaryPath || getNotaryBinary();
     if (!this.binary) {
       throw new Error(
-        "b4n1-notary binary not found. Set B4N1NOTARY_BIN_PATH or install the binary."
+        "b4n1-notary binary not found. Set B4N1_NOTARY_BIN or allow the release resolver to fetch the engine."
       );
     }
   }

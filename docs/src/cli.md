@@ -24,7 +24,10 @@ license    [status|check|machine|install] [<key>] [--json]
 | Variable | Effect |
 |---|---|
 | `B4N1_LICENSE_PUBKEY` | overrides the compiled-in licence public key |
-| `B4N1NOTARY_BIN_PATH` | SDK only: exact engine path |
+| `B4N1_NOTARY_BIN` | SDK only: exact engine path (wins over release resolution) |
+| `B4N1NOTARY_BIN_PATH` | SDK only: legacy alias for `B4N1_NOTARY_BIN` |
+| `B4N1_NOTARY_CACHE_DIR` | SDK only: overrides the release-asset cache root |
+| `B4N1_NOTARY_RELEASE_BASE_URL` | SDK only: overrides the release download base |
 
 ## Licence surface
 

@@ -4,23 +4,18 @@ declare(strict_types=1);
 
 namespace B4N1\Notary;
 
+require_once __DIR__ . '/Resolver.php';
+
 /**
  * b4n1-notary SDK — authorship integrity and sealing.
  *
- * Thin PHP wrapper around the b4n1-notary binary (bundled per platform).
- * Override: B4N1NOTARY_BIN_PATH=/path/to/b4n1-notary
+ * Thin PHP wrapper around the b4n1-notary binary. The engine is fetched from
+ * the versioned GitHub release, verified by SHA-256 and cached.
+ * Override: B4N1_NOTARY_BIN=/path/to/b4n1-notary (legacy B4N1NOTARY_BIN_PATH)
  */
 final class Client
 {
     public const SDK_VERSION = '0.2.3';
-
-    private const PLATFORM_BINARIES = [
-        'Linux-x86_64' => 'b4n1notary-linux-amd64',
-        'Linux-aarch64' => 'b4n1notary-linux-arm64',
-        'Darwin-x86_64' => 'b4n1notary-macos-x64',
-        'Darwin-arm64' => 'b4n1notary-macos-arm64',
-        'Windows-AMD64' => 'b4n1notary-windows-amd64.exe',
-    ];
 
     private string $binary;
 
@@ -29,38 +24,20 @@ final class Client
         $binary = $binaryPath ?? self::resolveBinary();
         if ($binary === null) {
             throw new \RuntimeException(
-                'b4n1-notary binary not found. Set B4N1NOTARY_BIN_PATH or install the binary.'
+                'b4n1-notary binary not found. Set B4N1_NOTARY_BIN or allow the release resolver to fetch the engine.'
             );
         }
         $this->binary = $binary;
     }
 
+    /**
+     * Ruta del motor: resolveBinary sale de B4N1_<CRATE>_BIN (o su alias de
+     * ruta) o del asset del release, verificado y cacheado. Sin bin/ empotrado
+     * ni adivinar por PATH: un motor que nadie verifico no se usa.
+     */
     public static function resolveBinary(): ?string
     {
-        $exact = getenv('B4N1NOTARY_BIN_PATH');
-        if ($exact !== false && $exact !== '' && is_executable($exact)) {
-            return $exact;
-        }
-
-        $key = PHP_OS_FAMILY . '-' . php_uname('m');
-        $name = self::PLATFORM_BINARIES[$key] ?? null;
-        if ($name !== null) {
-            $bundled = dirname(__DIR__) . '/bin/' . $name;
-            if (is_executable($bundled)) {
-                return $bundled;
-            }
-        }
-
-        foreach (explode(PATH_SEPARATOR, (string) getenv('PATH')) as $dir) {
-            if ($dir === '') {
-                continue;
-            }
-            $candidate = $dir . '/b4n1-notary';
-            if (is_executable($candidate)) {
-                return $candidate;
-            }
-        }
-        return null;
+        return Resolver::binaryPath();
     }
 
     /** @param list<string> $args */

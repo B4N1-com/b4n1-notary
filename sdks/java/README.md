@@ -7,7 +7,7 @@ proof file, optional Bitcoin-anchored receipts.
 <dependency>
   <groupId>com.b4n1</groupId>
   <artifactId>b4n1-notary</artifactId>
-  <version>0.2.1</version>
+  <version>0.2.3</version>
 </dependency>
 ```
 
@@ -27,8 +27,10 @@ System.out.println(sealed.ok() + " " + sealed.stdout);
 | `history(path)` | `history` |
 | `license(action, key, json)` | `license` |
 
-Resolution order: `B4N1NOTARY_BIN_PATH`, `native/` next to the jar, then
-`PATH`.
+Resolution order: `B4N1_NOTARY_BIN` (or legacy `B4N1NOTARY_BIN_PATH`), then
+the `b4n1notary-<platform>` asset of the `v<version>` release, verified against
+its `SHA256SUMS` and cached under
+`<cache>/b4n1/b4n1-notary/<version>/<platform>/`.
 
 ## Test
 
@@ -41,4 +43,4 @@ java -cp out/main:out/test com.b4n1.notary.NotaryTest
 ## License
 
 Business Source License 1.1 (BUSL-1.1). See `LICENSE`. Binaries ship with
-`EULA.txt`.
+`EULA.txt`; third-party notices are in `THIRD-PARTY-NOTICES.txt`.

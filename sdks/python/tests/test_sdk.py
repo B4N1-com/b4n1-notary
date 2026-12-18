@@ -1,7 +1,8 @@
 """Offline suite for the b4n1-notary Python SDK.
 
-Runs against the real binary (bundled, or the one B4N1NOTARY_BIN_PATH points
-at). No network: `stamp` seals locally and reports the OTS step separately.
+Runs against the real binary (resolved from the versioned release cache, or
+the one B4N1_NOTARY_BIN / B4N1NOTARY_BIN_PATH points at). No network: `stamp`
+seals locally and reports the OTS step separately.
 """
 
 import glob
