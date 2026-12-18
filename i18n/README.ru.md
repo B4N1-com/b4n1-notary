@@ -25,7 +25,7 @@ b4n1-notary запечатывает проект в один корень Ме�
 
 — Python: pip install b4n1-notary
 - JavaScript: npm install b4n1-notary
-- Java: com.b4n1:b4n1-notary:0.2.0
+- Java: com.b4n1:b4n1-notary:0.2.3
 - .NET: dotnet добавить пакет B4n1.Notary.
 - Ruby: установка драгоценного камня b4n1-нотариус
 - PHP: для композитора требуется нотариус b4n1/b4n1

@@ -25,7 +25,7 @@ b4n1-notary는 프로젝트를 하나의 Merkle 루트로 봉인하고 이식 �
 
 - Python: pip install b4n1-notary
 - 자바스크립트: npm install b4n1-notary
-- 자바: com.b4n1:b4n1-notary:0.2.0
+- 자바: com.b4n1:b4n1-notary:0.2.3
 - .NET: dotnet 추가 패키지 B4n1.Notary
 - 루비: gem 설치 b4n1-notary
 - PHP: 작성기에는 b4n1/b4n1-공증인이 필요합니다.
