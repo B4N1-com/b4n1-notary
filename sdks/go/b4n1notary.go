@@ -12,7 +12,7 @@ import (
 )
 
 // SDKVersion is the version of this wrapper.
-const SDKVersion = "0.2.3"
+const SDKVersion = "0.2.4"
 
 // Result is the outcome of one notary command.
 type Result struct {

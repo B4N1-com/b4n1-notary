@@ -22,7 +22,7 @@ import java.util.Locale;
  */
 public final class NotaryClient {
 
-    public static final String SDK_VERSION = "0.2.3";
+    public static final String SDK_VERSION = "0.2.4";
 
     /** Outcome of one notary command. */
     public static final class Result {

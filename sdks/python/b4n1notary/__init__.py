@@ -20,7 +20,7 @@ CLI usage:
 
 from .binary import get_b4n1notary_binary, run
 
-SDK_VERSION = "0.2.3"
+SDK_VERSION = "0.2.4"
 
 __version__ = SDK_VERSION
 __author__ = "Bani Montoya"

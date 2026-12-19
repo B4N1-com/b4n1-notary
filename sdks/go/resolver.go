@@ -1,7 +1,7 @@
 // resolver.go — de donde sale el motor cuando el paquete no lo lleva dentro.
 //
 // El paquete publicado es el SDK: el motor viaja como asset del release
-// v0.2.3 del crate, se verifica por SHA-256 contra el SHA256SUMS del MISMO tag
+// v0.2.4 del crate, se verifica por SHA-256 contra el SHA256SUMS del MISMO tag
 // y se cachea. B4N1_NOTARY_BIN gana siempre (puerta offline): no hay bin/
 // empotrado ni adivinar por PATH.
 package b4n1notary
@@ -22,7 +22,7 @@ import (
 
 const (
 	engineCrate       = "b4n1-notary"
-	engineVersion     = "0.2.3"
+	engineVersion     = "0.2.4"
 	engineAsset       = "b4n1notary"
 	engineBinEnv      = "B4N1_NOTARY_BIN"
 	engineLegacyEnv   = "B4N1NOTARY_BIN_PATH"

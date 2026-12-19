@@ -8,7 +8,7 @@ require "uri"
 # El paquete es el SDK: el motor viaja como asset del release v<SDK_VERSION>,
 # se verifica por SHA-256 y se cachea. B4N1_NOTARY_BIN gana siempre.
 module B4n1NotaryResolver
-  SDK_VERSION = "0.2.3"
+  SDK_VERSION = "0.2.4"
   BIN_ENV = "B4N1_NOTARY_BIN"
   LEGACY_ENV = "B4N1NOTARY_BIN_PATH"
   CACHE_ENV = "B4N1_NOTARY_CACHE_DIR"
