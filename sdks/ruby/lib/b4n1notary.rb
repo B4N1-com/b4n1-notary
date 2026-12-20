@@ -9,7 +9,7 @@ require "open3"
 require_relative "resolver"
 
 module B4N1Notary
-  SDK_VERSION = "0.2.4"
+  SDK_VERSION = "0.2.5"
 
   # Ordered: the FIRST pattern that matches RUBY_PLATFORM wins.
 

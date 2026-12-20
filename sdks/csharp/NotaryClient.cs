@@ -14,7 +14,7 @@ namespace B4n1.Notary
     /// </summary>
     public sealed class NotaryClient
     {
-        public const string SdkVersion = "0.2.4";
+        public const string SdkVersion = "0.2.5";
 
         public sealed class Result
         {

@@ -18,7 +18,7 @@ namespace B4n1.Notary
     public static class Resolver
     {
         public const string Crate = "b4n1-notary";
-        public const string Version = "0.2.3";
+        public const string Version = "0.2.5";
         public const string BinEnv = "B4N1_NOTARY_BIN";
         public const string LegacyEnv = "B4N1NOTARY_BIN_PATH";
         public const string CacheEnv = "B4N1_NOTARY_CACHE_DIR";

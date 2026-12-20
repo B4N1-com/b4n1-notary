@@ -3,7 +3,7 @@
   "description": "Authorship integrity and sealing — Merkle root, portable proof, optional Bitcoin-anchored receipts",
   "type": "library",
   "homepage": "https://github.com/B4N1-com/b4n1-notary",
-  "version": "0.2.4",
+  "version": "0.2.5",
   "license": "BUSL-1.1",
   "authors": [
     {
