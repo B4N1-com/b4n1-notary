@@ -84,6 +84,14 @@ The complete manual lives in [`docs/`](docs/src/SUMMARY.md): quick start, the
 proof format, OpenTimestamps anchoring, the command reference and the seven
 SDKs. It works offline, next to the packages.
 
+## Post-quantum posture
+
+Every seal is signed with a **hybrid** key — Ed25519 **and** ML-DSA (FIPS 204)
+— and verification requires **both** signatures: breaking one scheme alone does
+not open a proof. Witness traffic travels over a sealed transport that adds
+**ML-KEM** (FIPS 203) to the session, and a root can be attested by independent
+witnesses (`N of M`), with the Bitcoin anchor as the belt.
+
 ## Licensing
 
 The SDK wrappers are Business Source License 1.1 — see [`LICENSE`](LICENSE).
