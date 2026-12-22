@@ -8,7 +8,7 @@ set -euo pipefail
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 WORK="$(mktemp -d /tmp/delivery-seal-verify.XXXXXX)"
-NOTARY_VER=0.2.5
+NOTARY_VER=0.2.6
 CACHE="$WORK/cache/notary"
 export B4N1_NOTARY_CACHE_DIR="$CACHE"
 

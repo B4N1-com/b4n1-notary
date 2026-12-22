@@ -6,7 +6,7 @@
     <AssemblyName>b4n1-notary</AssemblyName>
     <LangVersion>10</LangVersion>
     <PackageId>B4n1.Notary</PackageId>
-    <Version>0.2.5</Version>
+    <Version>0.2.6</Version>
     <Description>Authorship integrity and sealing: stamp, verify and list the proofs of a project. The engine is fetched from the versioned release, verified by SHA-256 and cached; no compiler needed.</Description>
     <PackageLicenseFile>LICENSE</PackageLicenseFile>
     <PackageReadmeFile>README.md</PackageReadmeFile>

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Delivery Seal: prove what you delivered, and catch any change later.
 
-Uses the published b4n1-notary Python SDK (0.2.5). The SDK fetches the
+Uses the published b4n1-notary Python SDK (0.2.6). The SDK fetches the
 precompiled engine from the versioned GitHub release, verifies its SHA-256 and
 caches it, so the example runs with no compiler and no manual setup:
 

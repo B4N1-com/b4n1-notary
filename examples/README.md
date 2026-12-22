@@ -12,7 +12,7 @@ added file (exit code 10), shows the second seal is a skip, and benchmarks a
 
 ```bash
 cd delivery-seal
-pip install b4n1-notary==0.2.5
+pip install b4n1-notary==0.2.6
 python delivery_seal.py
 bash verify.sh
 ```

@@ -1,6 +1,6 @@
 {
   "name": "b4n1-notary",
-  "version": "0.2.5",
+  "version": "0.2.6",
   "description": "Authorship integrity and sealing: stamp, verify and list the proofs of a project. The engine is fetched from the versioned release, verified by SHA-256 and cached; no compiler needed.",
   "license": "BUSL-1.1",
   "author": "Bani Montoya",

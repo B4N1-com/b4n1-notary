@@ -25,7 +25,7 @@ b4n1-notary 将项目密封到一个 Merkle 根中并写入一个可移植的证
 
 - Python：pip install b4n1-notary
 - JavaScript：npm install b4n1-notary
-- Java：com.b4n1：b4n1-公证：0.2.5
+- Java：com.b4n1：b4n1-公证：0.2.6
 - .NET：dotnet添加包B4n1.Notary
 - Ruby：gem 安装 b4n1-notary
 - PHP：作曲家需要 b4n1/b4n1-notary

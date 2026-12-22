@@ -2,7 +2,7 @@
 
 Seal a delivery folder, verify it later, and catch any change in transit.
 
-The example uses the published Python SDK (`b4n1-notary==0.2.5`) and the
+The example uses the published Python SDK (`b4n1-notary==0.2.6`) and the
 precompiled engine it fetches from the versioned GitHub release (SHA-256
 verified, then cached).
 
@@ -25,7 +25,7 @@ verified, then cached).
 ## Run
 
 ```bash
-pip install b4n1-notary==0.2.5
+pip install b4n1-notary==0.2.6
 python delivery_seal.py
 ```
 

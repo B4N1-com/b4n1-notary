@@ -25,7 +25,7 @@ Le contrôle de version enregistre ce qui a changé. Il n'enregistre pas exactem
 
 - Python : pip install b4n1-notaire
 - JavaScript : npm install b4n1-notary
-- Java : com.b4n1:b4n1-notaire:0.2.5
+- Java : com.b4n1:b4n1-notaire:0.2.6
 - .NET : dotnet ajoute le package B4n1.Notary
 - Ruby : installation de gemmes b4n1-notary
 - PHP : le compositeur nécessite b4n1/b4n1-notary

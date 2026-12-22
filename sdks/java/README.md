@@ -7,7 +7,7 @@ proof file, optional Bitcoin-anchored receipts.
 <dependency>
   <groupId>com.b4n1</groupId>
   <artifactId>b4n1-notary</artifactId>
-  <version>0.2.5</version>
+  <version>0.2.6</version>
 </dependency>
 ```
 

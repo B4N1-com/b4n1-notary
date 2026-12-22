@@ -25,7 +25,7 @@ b4n1-notary は、プロジェクトを 1 つのマークル ルートに封印�
 
 - Python: pip install b4n1-notary
 - JavaScript: npm install b4n1-notary
-- Java: com.b4n1:b4n1-notary:0.2.5
+- Java: com.b4n1:b4n1-notary:0.2.6
 - .NET: dotnet パッケージ B4n1.Notary を追加
 - Ruby: gem install b4n1-notary
 - PHP: コンポーザーには b4n1/b4n1-notary が必要です
