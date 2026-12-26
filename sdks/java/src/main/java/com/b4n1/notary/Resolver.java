@@ -22,9 +22,8 @@ import java.util.Locale;
  * no hay {@code bin/} empotrado ni adivinar por PATH.
  */
 public final class Resolver {
-
     public static final String CRATE = "b4n1-notary";
-    public static final String VERSION = "0.2.6";
+    public static final String VERSION = "0.2.7";
     public static final String BIN_ENV = "B4N1_NOTARY_BIN";
     public static final String LEGACY_ENV = "B4N1NOTARY_BIN_PATH";
     public static final String CACHE_ENV = "B4N1_NOTARY_CACHE_DIR";
@@ -32,13 +31,8 @@ public final class Resolver {
     public static final String DEFAULT_BASE =
             "https://github.com/B4N1-com/b4n1-notary/releases/download";
     public static final String ASSET = "b4n1notary";
-    private static final String[] PUBLISHED = {
-        "linux-amd64", "linux-arm64", "linux-ia32",
-        "macos-x64", "macos-arm64", "windows-amd64", "windows-ia32"
-    };
-
-    private Resolver() {
-    }
+    private static final String[] PUBLISHED = { "linux-amd64", "linux-arm64", "linux-ia32", "macos-x64", "macos-arm64", "windows-amd64", "windows-ia32" };
+    private Resolver() { }
 
     /** Fallo tipado: el prefijo del mensaje ES el codigo. */
     public static final class ResolverException extends RuntimeException {
@@ -50,9 +44,7 @@ public final class Resolver {
             this.code = code;
         }
 
-        public String code() {
-            return code;
-        }
+        public String code() { return code; }
     }
 
     /** Plataforma publicada para esta JVM, o null. */
@@ -62,9 +54,7 @@ public final class Resolver {
         String a = arch.contains("aarch64") || arch.equals("arm64") ? "arm64"
                 : arch.equals("x86") || arch.equals("i386") || arch.equals("i686") ? "ia32"
                 : arch.contains("64") ? "amd64" : null;
-        if (a == null) {
-            return null;
-        }
+        if (a == null) return null;
         String plat;
         if (os.contains("linux")) {
             plat = "linux-" + a;
@@ -75,11 +65,7 @@ public final class Resolver {
         } else {
             return null;
         }
-        for (String p : PUBLISHED) {
-            if (p.equals(plat)) {
-                return plat;
-            }
-        }
+        for (String p : PUBLISHED) if (p.equals(plat)) return plat;
         return null;
     }
 
@@ -99,18 +85,12 @@ public final class Resolver {
         return base.resolve("b4n1").resolve(CRATE).resolve(VERSION);
     }
 
-    private static String env(String name) {
-        String v = System.getenv(name);
-        return v == null ? "" : v.trim();
-    }
+    private static String env(String name) { String v = System.getenv(name); return v == null ? "" : v.trim(); }
 
     private static String sha256(Path file) throws Exception {
         MessageDigest md = MessageDigest.getInstance("SHA-256");
         byte[] digest = md.digest(Files.readAllBytes(file));
-        // HexFormat is Java 17+ and this SDK targets 11 (pom.xml): the loop
-        // keeps the wrapper compiling on the oldest runtime we publish for.
-        // Measured 2026-12-18: the example died with "cannot find symbol
-        // HexFormat" and the whole EXEC check of the checklist went red.
+        // Java 11: no HexFormat; the loop keeps the wrapper compiling.
         StringBuilder hex = new StringBuilder(digest.length * 2);
         for (byte b : digest) {
             hex.append(Character.forDigit((b >> 4) & 0xF, 16));
@@ -215,7 +195,5 @@ public final class Resolver {
     }
 
     /** Contrato publico: ruta del motor como texto. */
-    public static String resolve() {
-        return binaryPath().toString();
-    }
+    public static String resolve() { return binaryPath().toString(); }
 }

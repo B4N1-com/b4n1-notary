@@ -18,7 +18,7 @@ namespace B4n1.Notary
     public static class Resolver
     {
         public const string Crate = "b4n1-notary";
-        public const string Version = "0.2.6";
+        public const string Version = "0.2.7";
         public const string BinEnv = "B4N1_NOTARY_BIN";
         public const string LegacyEnv = "B4N1NOTARY_BIN_PATH";
         public const string CacheEnv = "B4N1_NOTARY_CACHE_DIR";
@@ -26,11 +26,7 @@ namespace B4n1.Notary
         public const string DefaultBase = "https://github.com/B4N1-com/b4n1-notary/releases/download";
         public const string Asset = "b4n1notary";
 
-        private static readonly string[] Published =
-        {
-            "linux-amd64", "linux-arm64", "linux-ia32",
-            "macos-x64", "macos-arm64", "windows-amd64", "windows-ia32"
-        };
+        private static readonly string[] Published = { "linux-amd64", "linux-arm64", "linux-ia32", "macos-x64", "macos-arm64", "windows-amd64", "windows-ia32" };
 
         /// <summary>Fallo tipado: el prefijo del mensaje ES el codigo.</summary>
         public sealed class ResolverException : Exception

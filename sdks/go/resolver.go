@@ -1,7 +1,7 @@
 // resolver.go — de donde sale el motor cuando el paquete no lo lleva dentro.
 //
 // El paquete publicado es el SDK: el motor viaja como asset del release
-// v0.2.6 del crate, se verifica por SHA-256 contra el SHA256SUMS del MISMO tag
+// v0.2.7 del crate, se verifica por SHA-256 contra el SHA256SUMS del MISMO tag
 // y se cachea. B4N1_NOTARY_BIN gana siempre (puerta offline): no hay bin/
 // empotrado ni adivinar por PATH.
 package b4n1notary
@@ -9,7 +9,6 @@ package b4n1notary
 import (
 	"crypto/sha256"
 	"encoding/hex"
-	"errors"
 	"fmt"
 	"io"
 	"net/http"
@@ -22,7 +21,7 @@ import (
 
 const (
 	engineCrate       = "b4n1-notary"
-	engineVersion     = "0.2.6"
+	engineVersion     = "0.2.7"
 	engineAsset       = "b4n1notary"
 	engineBinEnv      = "B4N1_NOTARY_BIN"
 	engineLegacyEnv   = "B4N1NOTARY_BIN_PATH"
@@ -31,8 +30,7 @@ const (
 	engineDefaultBase = "https://github.com/B4N1-com/b4n1-notary/releases/download"
 )
 
-var enginePublished = []string{"linux-amd64", "linux-arm64", "linux-ia32",
-	"macos-x64", "macos-arm64", "windows-amd64", "windows-ia32"}
+var enginePublished = []string{"linux-amd64", "linux-arm64", "linux-ia32", "macos-x64", "macos-arm64", "windows-amd64", "windows-ia32"}
 
 // ResolveError is the typed failure; its message starts with the code.
 type ResolveError struct {
@@ -51,15 +49,11 @@ func enginePlatform() string {
 	if arch == "" {
 		return ""
 	}
-	switch runtime.GOOS {
-	case "linux":
-		return "linux-" + arch
-	case "darwin":
-		return "macos-" + arch
-	case "windows":
-		return "windows-" + arch
+	prefix := map[string]string{"linux": "linux", "darwin": "macos", "windows": "windows"}[runtime.GOOS]
+	if prefix == "" {
+		return ""
 	}
-	return ""
+	return prefix + "-" + arch
 }
 
 func engineAssetName(plat string) string {
@@ -195,8 +189,6 @@ func resolveEngine() (string, error) {
 	}
 	return file, nil
 }
-
-var _ = errors.New
 
 // Resolve returns the engine path, downloading and verifying the release asset
 // when needed. It is the contract the release-delivery suite drives; ResolveError

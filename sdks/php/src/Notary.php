@@ -15,7 +15,7 @@ require_once __DIR__ . '/Resolver.php';
  */
 final class Client
 {
-    public const SDK_VERSION = '0.2.6';
+    public const SDK_VERSION = '0.2.7';
 
     private string $binary;
 

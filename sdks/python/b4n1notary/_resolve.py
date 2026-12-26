@@ -9,8 +9,7 @@ Contrato único, replicado en los 7 wrappers:
    SHA-256 local (un caché corrupto no se ejecuta).
 3. Primer uso: descarga ``<base>/v<version>/<asset>`` y ``SHA256SUMS`` del
    MISMO tag, verifica el SHA-256 ANTES de ejecutar y cachea.
-4. Sin red → error tipado ``notary-download-failed`` que dice el fichero exacto
-   a descargar, dónde ponerlo y qué ``B4N1_NOTARY_BIN`` usar.
+4. Sin red → error tipado ``notary-download-failed`` con el fichero exacto y ``B4N1_NOTARY_BIN``.
 5. Plataforma no publicada → ``notary-unsupported-platform`` con la lista.
 
 ``B4N1_NOTARY_CACHE_DIR`` sobreescribe la RAÍZ del caché (como XDG_CACHE_HOME).
@@ -34,20 +33,11 @@ BASE_ENV = "B4N1_NOTARY_RELEASE_BASE_URL"
 CRATE = "b4n1-notary"
 ASSET_PREFIX = "b4n1notary"
 DEFAULT_BASE = "https://github.com/B4N1-com/b4n1-notary/releases/download"
-PUBLISHED = (
-    "linux-amd64",
-    "linux-arm64",
-    "linux-ia32",
-    "macos-x64",
-    "macos-arm64",
-    "windows-amd64",
-    "windows-ia32",
-)
-
+PUBLISHED = ("linux-amd64", "linux-arm64", "linux-ia32", "macos-x64",
+             "macos-arm64", "windows-amd64", "windows-ia32")
 
 class ResolveError(RuntimeError):
     """Fallo tipado de resolución (el prefijo del mensaje es el código)."""
-
 
 def platform_key() -> Optional[str]:
     """(so, arquitectura) → plataforma publicada; None si no está soportada."""
@@ -67,7 +57,6 @@ def platform_key() -> Optional[str]:
     if so.startswith("linux"):
         return f"linux-{arch}"
     if so == "darwin":
-        # macOS publica x64/arm64, nunca "amd64".
         return f"macos-{'arm64' if arch == 'arm64' else 'x64'}"
     if so == "win32":
         return f"windows-{arch}"
@@ -127,13 +116,10 @@ def _download(url: str, dest: Path) -> None:
 
 def _instructions(plat: Optional[str], version: str, asset: str) -> str:
     shown = plat or "<plataforma no publicada>"
-    return (
-        "descarga el fichero "
-        f"{asset} y SHA256SUMS desde v{version} "
-        f"({DEFAULT_BASE}/v{version}/), colócalos en "
-        f"{cache_root()}/b4n1/{CRATE}/{version}/{shown}/ "
-        f"o define {BIN_ENV} con la ruta al binario"
-    )
+    return (f"descarga el fichero {asset} y SHA256SUMS desde v{version} "
+            f"({DEFAULT_BASE}/v{version}/), colócalos en "
+            f"{cache_root()}/b4n1/{CRATE}/{version}/{shown}/ "
+            f"o define {BIN_ENV} con la ruta al binario")
 
 
 def resolve(version: str) -> str:
