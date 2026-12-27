@@ -49,14 +49,16 @@ depend on trusting the person who produced it.
 |---|---|
 | Python | `pip install b4n1-notary` |
 | JavaScript | `npm install b4n1-notary` |
-| Java | `com.b4n1:b4n1-notary:0.2.7` |
+| Java | `com.b4n1:b4n1-notary` — not published yet on Maven Central |
 | .NET | `dotnet add package B4n1.Notary` |
 | Ruby | `gem install b4n1-notary` |
 | PHP | `composer require b4n1/b4n1-notary` |
 | Go | `go get github.com/B4N1-com/b4n1-notary/sdks/go` |
 
-Every package carries precompiled binaries for Linux, macOS and Windows — no
-compiler is needed, and there is nothing else to install.
+The packages are thin wrappers: on first use they download the precompiled
+engine for your platform (Linux, macOS, Windows) from the GitHub release and
+verify it against its `SHA256SUMS`. No compiler is needed, and there is nothing
+else to install.
 
 ## What you can do
 
