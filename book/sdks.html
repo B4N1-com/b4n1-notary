@@ -15,8 +15,8 @@
         <link rel="icon" href="favicon-de23e50b.svg">
         <link rel="shortcut icon" href="favicon-8114d1fc.png">
         <link rel="stylesheet" href="css/variables-8adf115d.css">
-        <link rel="stylesheet" href="css/general-0392ca55.css">
-        <link rel="stylesheet" href="css/chrome-fc474251.css">
+        <link rel="stylesheet" href="css/general-e96d0476.css">
+        <link rel="stylesheet" href="css/chrome-d279d366.css">
         <link rel="stylesheet" href="css/print-9e4910d8.css" media="print">
 
         <!-- Fonts -->
@@ -35,7 +35,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-c108fb08.js";
+            window.path_to_searchindex_js = "searchindex-1d5fef9e.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-2c2f5832.js"></script>
@@ -181,19 +181,42 @@ between languages.</p>
 <div class="table-wrapper">
 <table>
 <thead>
-<tr><th>Language</th><th>Entry point</th><th>Test</th></tr>
+<tr><th>Language</th><th>Entry point</th><th>Package / registry</th><th>Test</th></tr>
 </thead>
 <tbody>
-<tr><td>Python</td><td><code>b4n1notary.NotaryClient</code></td><td><code>tests/test_sdk.py</code></td></tr>
-<tr><td>JavaScript</td><td><code>NotaryClient</code> in <code>index.js</code></td><td><code>test/index.test.js</code></td></tr>
-<tr><td>Java</td><td><code>com.b4n1.notary.NotaryClient</code></td><td><code>NotaryTest</code></td></tr>
-<tr><td>C#</td><td><code>B4n1.Notary.NotaryClient</code></td><td><code>tests/Program.cs</code></td></tr>
-<tr><td>Ruby</td><td><code>B4N1Notary::Client</code></td><td><code>test/test_sdk.rb</code></td></tr>
-<tr><td>PHP</td><td><code>B4N1\Notary\Client</code></td><td><code>test/run.php</code></td></tr>
-<tr><td>Go</td><td><code>b4n1notary.Client</code></td><td><code>b4n1notary_test.go</code></td></tr>
+<tr><td>Python</td><td><code>b4n1notary.NotaryClient</code></td><td><code>b4n1-notary</code> (PyPI)</td><td><code>tests/test_sdk.py</code></td></tr>
+<tr><td>JavaScript</td><td><code>NotaryClient</code> in <code>index.js</code></td><td><code>b4n1-notary</code> (npm)</td><td><code>test/index.test.js</code></td></tr>
+<tr><td>Java</td><td><code>com.b4n1.notary.NotaryClient</code></td><td><code>com.b4n1:b4n1-notary</code> (Maven Central — not published yet)</td><td><code>NotaryTest</code></td></tr>
+<tr><td>C#</td><td><code>B4n1.Notary.NotaryClient</code></td><td><code>B4n1.Notary</code> (NuGet)</td><td><code>tests/Program.cs</code></td></tr>
+<tr><td>Ruby</td><td><code>B4N1Notary::Client</code></td><td><code>b4n1-notary</code> (RubyGems)</td><td><code>test/test_sdk.rb</code></td></tr>
+<tr><td>PHP</td><td><code>B4N1\Notary\Client</code></td><td><code>b4n1/b4n1-notary</code> (Packagist)</td><td><code>test/run.php</code></td></tr>
+<tr><td>Go</td><td><code>b4n1notary.Client</code></td><td><code>github.com/B4N1-com/b4n1-notary/sdks/go</code></td><td><code>b4n1notary_test.go</code></td></tr>
 </tbody>
 </table>
 </div>
+<h2 id="engine-resolution"><a class="header" href="#engine-resolution">Engine resolution</a></h2>
+<p>The SDK packages ship no binary. Resolution order is:</p>
+<ol>
+<li><code>B4N1_NOTARY_BIN</code> (legacy alias <code>B4N1NOTARY_BIN_PATH</code>) — exact offline
+override; an invalid path fails loud.</li>
+<li>The <code>b4n1notary-&lt;platform&gt;</code> asset of the versioned GitHub release
+<code>v&lt;version&gt;</code> matching the SDK version, plus its <code>SHA256SUMS</code> sidecar,
+verified by SHA-256 and cached under
+<code>&lt;cache&gt;/b4n1/b4n1-notary/&lt;version&gt;/&lt;platform&gt;/</code>.</li>
+<li>No bundled <code>bin/</code> directory and no <code>PATH</code> guessing.</li>
+</ol>
+<h2 id="release-standard-ronda-4"><a class="header" href="#release-standard-ronda-4">Release standard (Ronda 4)</a></h2>
+<ul>
+<li><strong>S10d release pairing</strong>: <code>Cargo.toml</code> is the version source of truth; all
+seven SDK manifests/resolvers and the public mirror tags (<code>v&lt;version&gt;</code> and
+<code>sdks/go/v&lt;version&gt;</code>) must carry the same version.</li>
+<li><strong>S10k licences</strong>: the wrappers are BUSL-1.1, each package declares that
+licence and includes <code>LICENSE</code>, <code>EULA.txt</code> and <code>THIRD-PARTY-NOTICES.txt</code>.
+<code>scripts/sync-public.sh</code> never copies the private proprietary LICENSE into
+the public mirror.</li>
+<li><strong>Auto-update</strong>: only versioned, immutable releases are consumed; there is no
+mutable <code>latest</code> tag and an already-published version is never overwritten.</li>
+</ul>
 <h2 id="what-each-suite-proves"><a class="header" href="#what-each-suite-proves">What each suite proves</a></h2>
 <ol>
 <li><code>stamp</code> writes exactly one proof for a fresh tree.</li>
@@ -246,7 +269,7 @@ between languages.</p>
 
         <script src="clipboard-1626706a.min.js"></script>
         <script src="highlight-abc7f01d.js"></script>
-        <script src="book-c22b7243.js"></script>
+        <script src="book-609e4cb8.js"></script>
 
         <!-- Custom JS scripts -->
 
