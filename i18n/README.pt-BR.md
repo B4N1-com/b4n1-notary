@@ -1,11 +1,16 @@
-7445ea80-c834-4eab-aa62-64b34991869b
-#b4n1-notário
+<p align="center">
+  <img src="https://raw.githubusercontent.com/B4N1-com/b4n1-notary/master/b4n1notary_presentation.png" alt="B4N1 Notary — Prove what you delivered, and when." width="100%">
+</p>
 
-Prove o que você entregou e quando.
+<div align="center">
 
-b4n1-notary sela um projeto em uma raiz Merkle e grava um arquivo de prova portátil. Verifique mais tarde, ou entregue a um cliente, e a resposta será uma única linha: verificado ou o primeiro arquivo que não corresponde mais.
+# b4n1-notary
 
-[![License](https://img.shields.io/badge/license-BUSL--1.1-blue.svg)](LICENSE)
+[English](../README.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Português (BR)](README.pt-BR.md) · [Русский](README.ru.md) · [العربية](README.ar.md) · [हिन्दी](README.hi.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [中文](README.zh-CN.md)
+
+**Prove o que você entregou e quando.**
+
+[![License](https://img.shields.io/badge/license-BUSL--1.1-blue.svg)](../LICENSE)
 [![PyPI](https://img.shields.io/pypi/v/b4n1-notary.svg)](https://pypi.org/project/b4n1-notary/)
 [![PyPI downloads](https://img.shields.io/pypi/dm/b4n1-notary.svg)](https://pypi.org/project/b4n1-notary/)
 [![Pepy downloads](https://img.shields.io/pepy/dt/b4n1-notary.svg)](https://pepy.tech/project/b4n1-notary)
@@ -17,29 +22,81 @@ b4n1-notary sela um projeto em uma raiz Merkle e grava um arquivo de prova port�
 [![Packagist](https://img.shields.io/packagist/v/b4n1/b4n1-notary.svg)](https://packagist.org/packages/b4n1/b4n1-notary)
 [![Go Reference](https://pkg.go.dev/badge/github.com/B4N1-com/b4n1-notary/sdks/go.svg)](https://pkg.go.dev/github.com/B4N1-com/b4n1-notary/sdks/go)
 
-## Por que é importante
+> **📖 Manual completo — [b4n1-com.github.io/b4n1-notary](https://b4n1-com.github.io/b4n1-notary/)**
 
-O controle de versão registra o que mudou. Ele não registra exatamente o que você entregou em um determinado dia: uma tag pode ser movida e um arquivo pode ser compactado novamente. Uma raiz Merkle sobre cada arquivo, com carimbo de data/hora, é uma evidência que não depende da confiança da pessoa que o produziu.
+**SDK idiomas:** Python · JavaScript · Java · C# · Ruby · PHP · Go · [b4n1idioma](https://b4n1.com/en/products/lang/) — wrappers finos sobre um núcleo nativo, mais b4n1lang, nossa própria linguagem compilada para chamar B4N1 capacidades diretamente.
+
+[Manual](../docs/src/SUMMARY.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Italiano](README.it.md) · [Português](README.pt-BR.md) · [Русский](README.ru.md) · [العربية](README.ar.md) · [हिन्दी](README.hi.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [中文](README.zh-CN.md)
+
+</div>
+
+---
+
+b4n1-notary sela um projeto em **uma raiz Merkle** e escreve um portátil
+arquivo de prova. Verifique mais tarde – ou entregue-o a um cliente – e a resposta será uma
+linha única: `✅ VERIFIED`ou o primeiro arquivo que não corresponde mais.
+
+## Por que isso importa
+
+O controle de versão registra o que mudou. Ele não registra **o que exatamente você
+entregue em um determinado dia**: uma tag pode ser movida e um arquivo pode ser compactado novamente.
+Uma raiz Merkle sobre cada arquivo, com um carimbo de data e hora, é uma evidência de que não
+dependem de confiar na pessoa que o produziu.
 
 ## Instalar
 
-- Python: pip install b4n1-notário
-- JavaScript: npm install b4n1-notário
-- Java: com.b4n1:b4n1-notário:0.2.7
-- .NET: dotnet adiciona pacote B4n1.Notary
-- Ruby: gem install b4n1-notário
-- PHP: compositor requer b4n1/b4n1-notary
-- Vá: acesse github.com/B4N1-com/b4n1-notary/sdks/go
+| Linguagem | Comando |
+|---|---|
+| Python | `pip install b4n1-notary` |
+| JavaScript | `npm install b4n1-notary` |
+| Java | `com.b4n1:b4n1-notary` - ainda não publicado em Maven Central |
+| .NET | `dotnet add package B4n1.Notary` |
+| Ruby | `gem install b4n1-notary` |
+| PHP | `composer require b4n1/b4n1-notary` |
+| Go | `go get github.com/B4N1-com/b4n1-notary/sdks/go` |
 
-Cada pacote contém binários pré-compilados para Linux, macOS e Windows. Nenhum compilador é necessário e não há mais nada para instalar.
+Os pacotes são thin wrappers: na primeira utilização eles baixam o pré-compilado
+motor para sua plataforma (Linux, macOS, Windows) do GitHub liberar e
+verificá-lo contra o seu `SHA256SUMS`. Nenhum compilador é necessário e não há nada
+mais para instalar.
 
 ## O que você pode fazer
 
-- Selar uma árvore: o carimbo imprime a contagem de arquivos, a raiz Merkle e o caminho da prova.
-- Verificar mais tarde: verificar recalcula a raiz e nomeia qualquer incompatibilidade.
-- Âncora em Bitcoin: verify-ots verifica o recibo do OpenTimestamps com códigos de saída digitados.
-- Histórico de auditoria: o histórico lista todas as provas já lacradas.
+- **Selar** uma árvore: `stamp` imprime a contagem de arquivos, a raiz Merkle e o
+  caminho de prova.
+- **Verifique** mais tarde: `verify` recalcula a raiz e nomeia qualquer incompatibilidade.
+- **Âncora** em Bitcoin: `verify-ots --check-calendar` inspeciona o
+  OpenTimestamps recibo, com códigos de saída digitados.
+- **Histórico de auditoria**: `history` lista todas as provas já seladas.
+
+## Início rápido
+
+```text
+$ b4n1-notary stamp --path ./release --identity "team"
+🦀 Sealed 214 file(s) · Merkle root: 9f2c…c41a
+✅ Authorship sealed in: ./release/.b4n1/proofs/1730….b4n1-proof
+
+$ b4n1-notary verify --path ./release --proof ./release/.b4n1/proofs/1730….b4n1-proof
+✅ VERIFIED: Content matches authorship seal.
+```
+
+## Documentação
+
+O manual completo está em [`docs/`](../docs/src/SUMMARY.md): início rápido, o
+formato de prova, OpenTimestamps ancoragem, a referência de comando e os sete
+SDKs. Funciona offline, próximo aos pacotes.
+
+## Postura pós-quântica
+
+Cada selo é assinado com uma chave **híbrida** — Ed25519 **e** ML-DSA (FIPS 204)
+- e a verificação requer **ambas** assinaturas: quebrar um esquema sozinho faz
+não abra uma prova. O tráfego de testemunhas passa por um transporte selado que acrescenta
+**ML-KEM** (FIPS 203) à sessão, e uma raiz pode ser atestada por
+testemunhas (`N of M`), com a âncora Bitcoin como cinto.
 
 ## Licenciamento
 
-Os wrappers do SDK são Business Source License 1.1. Cada binário é distribuído com seu próprio EULA.
+O SDK wrappers são Business Source License 1.1 - consulte [`LICENSE`](../LICENSE).
+Cada binário é distribuído com seu próprio [`EULA.txt`](../EULA.txt). Terceiro
+avisos: [`THIRD-PARTY-NOTICES.txt`](../THIRD-PARTY-NOTICES.txt).
+

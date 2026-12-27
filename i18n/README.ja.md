@@ -1,7 +1,16 @@
-a92af71d-2013-4eb7-82c6-9f0c3714a648
-# b4n1-公証人
+<p align="center">
+  <img src="https://raw.githubusercontent.com/B4N1-com/b4n1-notary/master/b4n1notary_presentation.png" alt="B4N1 Notary — Prove what you delivered, and when." width="100%">
+</p>
 
-[![License](https://img.shields.io/badge/license-BUSL--1.1-blue.svg)](LICENSE)
+<div align="center">
+
+# b4n1-notary
+
+[English](../README.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Português (BR)](README.pt-BR.md) · [Русский](README.ru.md) · [العربية](README.ar.md) · [हिन्दी](README.hi.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [中文](README.zh-CN.md)
+
+**何をいつ納品したかを証明してください。**
+
+[![License](https://img.shields.io/badge/license-BUSL--1.1-blue.svg)](../LICENSE)
 [![PyPI](https://img.shields.io/pypi/v/b4n1-notary.svg)](https://pypi.org/project/b4n1-notary/)
 [![PyPI downloads](https://img.shields.io/pypi/dm/b4n1-notary.svg)](https://pypi.org/project/b4n1-notary/)
 [![Pepy downloads](https://img.shields.io/pepy/dt/b4n1-notary.svg)](https://pepy.tech/project/b4n1-notary)
@@ -13,33 +22,81 @@ a92af71d-2013-4eb7-82c6-9f0c3714a648
 [![Packagist](https://img.shields.io/packagist/v/b4n1/b4n1-notary.svg)](https://packagist.org/packages/b4n1/b4n1-notary)
 [![Go Reference](https://pkg.go.dev/badge/github.com/B4N1-com/b4n1-notary/sdks/go.svg)](https://pkg.go.dev/github.com/B4N1-com/b4n1-notary/sdks/go)
 
-何をいつ納品したかを証明します。
+> **📖 完全なマニュアル — [b4n1-com.github.io/b4n1-notary](https://b4n1-com.github.io/b4n1-notary/)**
 
-b4n1-notary は、プロジェクトを 1 つのマークル ルートに封印し、移植可能な証明ファイルを書き込みます。後で検証するか、クライアントに渡すと、答えは検証済み、または一致しなくなった最初のファイルという 1 行になります。
+**SDK 言語:** Python · JavaScript · Java · C# · Ruby · PHP · Go · [b4n1ラング](https://b4n1.com/en/products/lang/) — 1 つのネイティブ コア上の薄いラッパー、さらに b4n1lang、呼び出し用の独自のコンパイル言語 B4N1 能力を直接的に。
+
+[Manual](../docs/src/SUMMARY.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Italiano](README.it.md) · [Português](README.pt-BR.md) · [Русский](README.ru.md) · [العربية](README.ar.md) · [हिन्दी](README.hi.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [中文](README.zh-CN.md)
+
+</div>
+
+---
+
+b4n1-notary プロジェクトを **1 つのマークル ルート**に封印し、ポータブルなファイルを書き込みます
+証拠ファイル。後で確認するか、クライアントに渡すと、答えは次のようになります。
+単一行: `✅ VERIFIED`、または一致しなくなった最初のファイル。
 
 ## なぜそれが重要なのか
 
-バージョン管理は変更内容を記録します。特定の日に何を配信したかは正確には記録されません。タグが移動したり、アーカイブが再圧縮されたりする可能性があります。すべてのファイルに対するタイムスタンプ付きのマークル ルートは、ファイルを作成した人の信頼に依存しない証拠です。
+バージョン管理は変更内容を記録します。 **正確にあなたが何をしたかは記録されません
+特定の日に配信**: タグは移動でき、アーカイブは再圧縮できます。
+すべてのファイルのタイムスタンプ付きのマークル ルートは、
+それを作った人を信頼するかどうかにかかっています。
 
 ## インストール
 
-- Python: pip install b4n1-notary
-- JavaScript: npm install b4n1-notary
-- Java: com.b4n1:b4n1-notary:0.2.7
-- .NET: dotnet パッケージ B4n1.Notary を追加
-- Ruby: gem install b4n1-notary
-- PHP: コンポーザーには b4n1/b4n1-notary が必要です
-- 移動: github.com/B4N1-com/b4n1-notary/sdks/go を取得します。
+| 言語 | 指示 |
+|---|---|
+| Python | `pip install b4n1-notary` |
+| JavaScript | `npm install b4n1-notary` |
+| Java | `com.b4n1:b4n1-notary` — まだ公開されていません Maven 中央 |
+| .NET | `dotnet add package B4n1.Notary` |
+| Ruby | `gem install b4n1-notary` |
+| PHP | `composer require b4n1/b4n1-notary` |
+| Go | `go get github.com/B4N1-com/b4n1-notary/sdks/go` |
 
-すべてのパッケージには、Linux、macOS、および Windows 用のプリコンパイルされたバイナリが含まれています。コンパイラは必要なく、他にインストールするものは何もありません。
+パッケージは薄いラッパーです。最初の使用時に、プリコンパイルされたパッケージがダウンロードされます。
+プラットフォーム用のエンジン (Linux、 macOS、 Windows）から GitHub リリースして
+それを照らし合わせて検証する `SHA256SUMS`。コンパイラは必要なく、何もありません
+それ以外はインストールします。
 
-## あなたにできること
+## できること
 
-- ツリーをシールする: スタンプはファイル数、マークル ルート、証明パスを印刷します。
-- 後で検証する: 検証では、ルートが再計算され、不一致があれば名前が付けられます。
-- ビットコインのアンカー: verify-ots は、入力された終了コードを使用して OpenTimestamps のレシートをチェックします。
-- 監査履歴: 履歴には、すでに封印されたすべての証拠がリストされます。
+- **木に封印**: `stamp` ファイル数、マークルルート、および
+  証明の道。
+- **後で確認**: `verify` ルートを再計算し、不一致がある場合は名前を付けます。
+- ビットコインの**アンカー**: `verify-ots --check-calendar` を検査します
+  OpenTimestamps 終了コードが入力されたレシート。
+- **監査履歴**: `history` すでに封印されているすべての証拠をリストします。
+
+## クイックスタート
+
+```text
+$ b4n1-notary stamp --path ./release --identity "team"
+🦀 Sealed 214 file(s) · Merkle root: 9f2c…c41a
+✅ Authorship sealed in: ./release/.b4n1/proofs/1730….b4n1-proof
+
+$ b4n1-notary verify --path ./release --proof ./release/.b4n1/proofs/1730….b4n1-proof
+✅ VERIFIED: Content matches authorship seal.
+```
+
+## ドキュメント
+
+完全なマニュアルは [`docs/`](../docs/src/SUMMARY.md): クイックスタート、
+証明フォーマット、 OpenTimestamps アンカリング、コマンドリファレンス、および 7
+SDK。オフラインでもパッケージの隣で動作します。
+
+## ポスト量子姿勢
+
+すべてのシールは **ハイブリッド** キー - Ed25519 **および** ML-DSA (FIPS 204) で署名されます。
+— そして検証には**両方**の署名が必要です。一方のスキームを突破するだけでも可能です。
+証拠を開かないでください。トラフィックが密閉されたトランスポート上を移動する様子を目撃すると、
+**ML-KEM** (FIPS 203) をセッションに接続し、ルートは独立した機関によって証明できます。
+証人（`N of M`）、ビットコインアンカーをベルトとして使用します。
 
 ## ライセンス
 
-SDK ラッパーは Business Source License 1.1 です。すべてのバイナリは独自の EULA とともに配布されます。
+の SDK ラッパーは Business Source License 1.1 です — [ を参照してください。`LICENSE`](../LICENSE)。
+すべてのバイナリは独自の [`EULA.txt`](../EULA.txt)。第三者
+注意: [`THIRD-PARTY-NOTICES.txt`](../THIRD-PARTY-NOTICES.txt)。
+
