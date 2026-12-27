@@ -8,7 +8,7 @@ between languages.
 |---|---|---|---|
 | Python | `b4n1notary.NotaryClient` | `b4n1-notary` (PyPI) | `tests/test_sdk.py` |
 | JavaScript | `NotaryClient` in `index.js` | `b4n1-notary` (npm) | `test/index.test.js` |
-| Java | `com.b4n1.notary.NotaryClient` | `com.b4n1:b4n1-notary` (Maven Central) | `NotaryTest` |
+| Java | `com.b4n1.notary.NotaryClient` | `com.b4n1:b4n1-notary` (Maven Central — not published yet) | `NotaryTest` |
 | C# | `B4n1.Notary.NotaryClient` | `B4n1.Notary` (NuGet) | `tests/Program.cs` |
 | Ruby | `B4N1Notary::Client` | `b4n1-notary` (RubyGems) | `test/test_sdk.rb` |
 | PHP | `B4N1\Notary\Client` | `b4n1/b4n1-notary` (Packagist) | `test/run.php` |
