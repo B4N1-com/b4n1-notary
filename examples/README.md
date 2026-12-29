@@ -1,21 +1,35 @@
-# Examples — b4n1-notary
+# Examples
 
-Runnable examples that use the published Python SDK. Every example runs with
-no compiler and ships a live verification script.
+Runnable, offline, no setup beyond the binary.
 
-## Delivery Seal
-
-[`delivery-seal/`](delivery-seal/) seals a delivery folder with the Python SDK,
-verifies it on a client box, catches one changed byte, a removed file and an
-added file (exit code 10), shows the second seal is a skip, and benchmarks a
-200-file tree.
+## Seal and verify a directory
 
 ```bash
-cd delivery-seal
-pip install b4n1-notary==0.2.7
-python delivery_seal.py
-bash verify.sh
+tmp="$(mktemp -d)"
+echo "deliverable" > "$tmp/report.txt"
+
+b4n1-notary stamp  --path "$tmp" --identity "demo"
+b4n1-notary verify --path "$tmp" --proof "$tmp"/.b4n1/proofs/*.b4n1-proof
 ```
 
-See [`delivery-seal/README.md`](delivery-seal/README.md) for the full
-commands.
+Expected: `✅ VERIFIED: Content matches authorship seal.`
+
+## Prove that a file changed
+
+```bash
+echo "edited" > "$tmp/report.txt"
+b4n1-notary verify --path "$tmp" --proof "$tmp"/.b4n1/proofs/*.b4n1-proof
+```
+
+Expected: a non-zero exit code naming the mismatch — the seal is evidence, so
+it must fail when the content does.
+
+## From Python
+
+```python
+from b4n1notary import NotaryClient
+
+client = NotaryClient()
+client.stamp("/path/to/project", identity="demo")
+print(client.history("/path/to/project").stdout)
+```
