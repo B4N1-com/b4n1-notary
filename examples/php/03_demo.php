@@ -1,0 +1,5 @@
+<?php
+$bin = "/home/b4n1/B4N1-Frameworks/private-repos/b4n1-notary/target/release/b4n1-notary";
+$out = trim(shell_exec(escapeshellarg($bin) . " demo 2>&1"));
+echo "demo: " . substr($out, 0, 120) . "\n";
+echo "OK\n";
